@@ -1,0 +1,526 @@
+number,genre,core_game,how_it_plays,title,slug,what_changes
+1,Arcade,Brick Breaker,Slide a paddle to keep a ball in play,Quarry Break,quarry-break,clear every block
+2,Arcade,Brick Breaker,Slide a paddle to keep a ball in play,Two-Ball Quarry,two-ball-quarry,keep two balls alive at once
+3,Arcade,Brick Breaker,Slide a paddle to keep a ball in play,Falling Wall,falling-wall,the wall creeps down each few hits
+4,Arcade,Brick Breaker,Slide a paddle to keep a ball in play,Gem Escort,gem-escort,free a gem and guide it down safely
+5,Arcade,Brick Breaker,Slide a paddle to keep a ball in play,Boss Bricks,boss-bricks,the wall moves and shoots back
+6,Arcade,Snake,Steer a growing trail without hitting yourself,Garden Snake,garden-snake,eat and grow
+7,Arcade,Snake,Steer a growing trail without hitting yourself,Portal Snake,portal-snake,edges lead to linked gates
+8,Arcade,Snake,Steer a growing trail without hitting yourself,Shrinking Snake,shrinking-snake,you starve shorter unless you eat
+9,Arcade,Snake,Steer a growing trail without hitting yourself,Snake Courier,snake-courier,collect parcels in a set order
+10,Arcade,Snake,Steer a growing trail without hitting yourself,Rival Snakes,rival-snakes,outlast three computer snakes
+11,Arcade,Road Crosser,Hop forward through moving traffic,Hop the Highway,hop-the-highway,travel as far as you can
+12,Arcade,Road Crosser,Hop forward through moving traffic,Log Ferry,log-ferry,cross rivers on drifting logs
+13,Arcade,Road Crosser,Hop forward through moving traffic,Duckling Parade,duckling-parade,bring a line of ducklings across
+14,Arcade,Road Crosser,Hop forward through moving traffic,Rail Rush,rail-rush,dodge trains on warning signals
+15,Arcade,Road Crosser,Hop forward through moving traffic,Night Crossing,night-crossing,only headlights show the road
+16,Arcade,Tower Stacker,Tap to drop a moving block on the stack,Skyline Drop,skyline-drop,overhang gets sliced off
+17,Arcade,Tower Stacker,Tap to drop a moving block on the stack,Swing Crane,swing-crane,drop from a swinging hook
+18,Arcade,Tower Stacker,Tap to drop a moving block on the stack,Balance Tower,balance-tower,uneven weight tips the stack
+19,Arcade,Tower Stacker,Tap to drop a moving block on the stack,Two-Way Stack,two-way-stack,blocks arrive from alternating sides
+20,Arcade,Tower Stacker,Tap to drop a moving block on the stack,Blueprint Tower,blueprint-tower,match a target silhouette
+21,Arcade,Whack and Grab,Tap targets as they pop up,Mole Patrol,mole-patrol,"hit moles, spare rabbits"
+22,Arcade,Whack and Grab,Tap targets as they pop up,Pie Thief,pie-thief,catch hands before they reach the pie
+23,Arcade,Whack and Grab,Tap targets as they pop up,Colour Whack,colour-whack,hit only the colour called
+24,Arcade,Whack and Grab,Tap targets as they pop up,Chain Whack,chain-whack,hit in number order
+25,Arcade,Whack and Grab,Tap targets as they pop up,Tough Moles,tough-moles,helmets need several hits
+26,Arcade,Maze Muncher,Collect everything in a maze while being chased,Lantern Maze,lantern-maze,classic chase and power-ups
+27,Arcade,Maze Muncher,Collect everything in a maze while being chased,Dark Maze,dark-maze,see only a small circle
+28,Arcade,Maze Muncher,Collect everything in a maze while being chased,Shifting Maze,shifting-maze,walls rotate every few seconds
+29,Arcade,Maze Muncher,Collect everything in a maze while being chased,Key Maze,key-maze,open doors to reach the exit
+30,Arcade,Maze Muncher,Collect everything in a maze while being chased,Hunter Maze,hunter-maze,you chase the fleeing ghosts
+31,Arcade,Helix Drop,Rotate a tower so a ball falls through gaps,Spiral Fall,spiral-fall,avoid red ledges
+32,Arcade,Helix Drop,Rotate a tower so a ball falls through gaps,Smash Helix,smash-helix,build speed to break ledges
+33,Arcade,Helix Drop,Rotate a tower so a ball falls through gaps,Rising Helix,rising-helix,outrun rising lava
+34,Arcade,Helix Drop,Rotate a tower so a ball falls through gaps,Colour Helix,colour-helix,land only on your colour
+35,Arcade,Helix Drop,Rotate a tower so a ball falls through gaps,Upward Helix,upward-helix,bounce up instead of down
+36,Arcade,Claw Machine,Position a claw and grab prizes,Prize Claw,prize-claw,win the most in one minute
+37,Arcade,Claw Machine,Position a claw and grab prizes,Wish List Claw,wish-list-claw,grab only requested toys
+38,Arcade,Claw Machine,Position a claw and grab prizes,Conveyor Claw,conveyor-claw,prizes keep moving
+39,Arcade,Claw Machine,Position a claw and grab prizes,Heavy Claw,heavy-claw,weight changes the grip
+40,Arcade,Claw Machine,Position a claw and grab prizes,Claw Duel,claw-duel,beat a computer claw to the prizes
+41,Racing,Circuit Racer,Steer a car around a lap circuit,Harbour Circuit,harbour-circuit,three-lap race
+42,Racing,Circuit Racer,Steer a car around a lap circuit,Time Attack Bay,time-attack-bay,beat target laps alone
+43,Racing,Circuit Racer,Steer a car around a lap circuit,Knockout Circuit,knockout-circuit,last place drops out each lap
+44,Racing,Circuit Racer,Steer a car around a lap circuit,Drift Circuit,drift-circuit,score by sliding
+45,Racing,Circuit Racer,Steer a car around a lap circuit,Pit Stop Grand Prix,pit-stop-grand-prix,manage tyres and fuel
+46,Racing,Traffic Weaver,Change lanes on a busy road,Motorway Weave,motorway-weave,go as far as you can
+47,Racing,Traffic Weaver,Change lanes on a busy road,Near Miss,near-miss,score for close passes
+48,Racing,Traffic Weaver,Change lanes on a busy road,Wrong Way,wrong-way,oncoming traffic only
+49,Racing,Traffic Weaver,Change lanes on a busy road,Ambulance Run,ambulance-run,reach hospital before time runs out
+50,Racing,Traffic Weaver,Change lanes on a busy road,Police Chase,police-chase,shake off pursuit cars
+51,Racing,Hill Climber,Balance throttle over bumpy ground,Hill Hopper,hill-hopper,go far on one tank
+52,Racing,Hill Climber,Balance throttle over bumpy ground,Cargo Climber,cargo-climber,keep crates on the truck
+53,Racing,Hill Climber,Balance throttle over bumpy ground,Moon Climber,moon-climber,low gravity jumps
+54,Racing,Hill Climber,Balance throttle over bumpy ground,Mud Climber,mud-climber,wheels sink if you stop
+55,Racing,Hill Climber,Balance throttle over bumpy ground,Stunt Climber,stunt-climber,score flips before the flag
+56,Racing,Downhill Rider,Slide down a slope between obstacles,Pine Slalom,pine-slalom,pass the right side of flags
+57,Racing,Downhill Rider,Slide down a slope between obstacles,Avalanche Run,avalanche-run,stay ahead of the snow
+58,Racing,Downhill Rider,Slide down a slope between obstacles,Trick Slope,trick-slope,jump and spin for points
+59,Racing,Downhill Rider,Slide down a slope between obstacles,Sled Team,sled-team,collect riders on the way
+60,Racing,Downhill Rider,Slide down a slope between obstacles,Ice Luge,ice-luge,hold a line in tight banked bends
+61,Racing,Boat Racer,Steer through water with drift and waves,Lagoon Sprint,lagoon-sprint,race buoy to buoy
+62,Racing,Boat Racer,Steer through water with drift and waves,Rapids Run,rapids-run,ride a river past rocks
+63,Racing,Boat Racer,Steer through water with drift and waves,Wave Jumper,wave-jumper,launch from waves for air time
+64,Racing,Boat Racer,Steer through water with drift and waves,Harbour Tug,harbour-tug,tow a barge without crashing
+65,Racing,Boat Racer,Steer through water with drift and waves,Sail Tack,sail-tack,use the wind direction to race
+66,Racing,Parking Pro,Drive a vehicle precisely into place,Tight Spot,tight-spot,park without touching
+67,Racing,Parking Pro,Drive a vehicle precisely into place,Trailer Trouble,trailer-trouble,reverse with a trailer
+68,Racing,Parking Pro,Drive a vehicle precisely into place,Valet Rush,valet-rush,park and fetch cars for guests
+69,Racing,Parking Pro,Drive a vehicle precisely into place,Long Bus,long-bus,a bending bus in narrow streets
+70,Racing,Parking Pro,Drive a vehicle precisely into place,Forklift Yard,forklift-yard,carry pallets to bays
+71,Racing,Air Racer,Fly through rings in three dimensions,Canyon Rings,canyon-rings,hit every ring in order
+72,Racing,Air Racer,Fly through rings in three dimensions,Glider Rings,glider-rings,"no engine, manage height"
+73,Racing,Air Racer,Fly through rings in three dimensions,Storm Rings,storm-rings,gusts push you around
+74,Racing,Air Racer,Fly through rings in three dimensions,Balloon Pop Flight,balloon-pop-flight,ram the balloons
+75,Racing,Air Racer,Fly through rings in three dimensions,Mail Plane,mail-plane,drop parcels on targets
+76,Runner and platformer,Lane Runner,"Swipe between lanes, jump and slide",Rooftop Run,rooftop-run,run as far as you can
+77,Runner and platformer,Lane Runner,"Swipe between lanes, jump and slide",Crowd Run,crowd-run,gates multiply your group
+78,Runner and platformer,Lane Runner,"Swipe between lanes, jump and slide",Colour Run,colour-run,collect only your colour
+79,Runner and platformer,Lane Runner,"Swipe between lanes, jump and slide",Backpack Run,backpack-run,stack items and spend them as bridges
+80,Runner and platformer,Lane Runner,"Swipe between lanes, jump and slide",Mirror Run,mirror-run,control two runners at once
+81,Runner and platformer,Side Runner,Jump over hazards on an auto-scrolling path,Dune Dash,dune-dash,classic one-button jump
+82,Runner and platformer,Side Runner,Jump over hazards on an auto-scrolling path,Gravity Dash,gravity-dash,flip between floor and ceiling
+83,Runner and platformer,Side Runner,Jump over hazards on an auto-scrolling path,Double Jump Forest,double-jump-forest,floating platforms
+84,Runner and platformer,Side Runner,Jump over hazards on an auto-scrolling path,Rope Dash,rope-dash,swing across gaps
+85,Runner and platformer,Side Runner,Jump over hazards on an auto-scrolling path,Reverse Dash,reverse-dash,the world runs backwards each checkpoint
+86,Runner and platformer,Sky Jumper,Bounce upward from platform to platform,Cloud Climb,cloud-climb,climb without falling
+87,Runner and platformer,Sky Jumper,Bounce upward from platform to platform,Crumble Climb,crumble-climb,platforms break once
+88,Runner and platformer,Sky Jumper,Bounce upward from platform to platform,Spring Climb,spring-climb,aim each bounce
+89,Runner and platformer,Sky Jumper,Bounce upward from platform to platform,Lava Climb,lava-climb,danger rises below
+90,Runner and platformer,Sky Jumper,Bounce upward from platform to platform,Cargo Climb,cargo-climb,carry an egg to the top
+91,Runner and platformer,Platform Quest,Run and jump through hand-made levels,Acorn Quest,acorn-quest,reach the flag
+92,Runner and platformer,Platform Quest,Run and jump through hand-made levels,Switch Quest,switch-quest,toggle red and blue blocks
+93,Runner and platformer,Platform Quest,Run and jump through hand-made levels,Ice Quest,ice-quest,slippery ground
+94,Runner and platformer,Platform Quest,Run and jump through hand-made levels,Shadow Quest,shadow-quest,your past self follows you
+95,Runner and platformer,Platform Quest,Run and jump through hand-made levels,Tiny Quest,tiny-quest,shrink and grow to fit paths
+96,Runner and platformer,Gap Flyer,Tap to stay airborne between obstacles,Paper Bird,paper-bird,thread the gaps
+97,Runner and platformer,Gap Flyer,Tap to stay airborne between obstacles,Bubble Diver,bubble-diver,"float up, tap to sink"
+98,Runner and platformer,Gap Flyer,Tap to stay airborne between obstacles,Jetpack Miner,jetpack-miner,hold to rise and collect ore
+99,Runner and platformer,Gap Flyer,Tap to stay airborne between obstacles,Twin Bird,twin-bird,steer two birds with one tap
+100,Runner and platformer,Gap Flyer,Tap to stay airborne between obstacles,Magnet Flyer,magnet-flyer,swap polarity to pull up or down
+101,Runner and platformer,Wall Climber,Leap between two walls,Ninja Shaft,ninja-shaft,avoid spikes
+102,Runner and platformer,Wall Climber,Leap between two walls,Icicle Shaft,icicle-shaft,falling hazards
+103,Runner and platformer,Wall Climber,Leap between two walls,Sticky Shaft,sticky-shaft,you slide down while waiting
+104,Runner and platformer,Wall Climber,Leap between two walls,Coin Shaft,coin-shaft,route for treasure
+105,Runner and platformer,Wall Climber,Leap between two walls,Spinner Shaft,spinner-shaft,rotating wall segments
+106,Runner and platformer,Bridge Builder Hero,Hold to extend a bridge to the next pillar,Plank Hero,plank-hero,release at the right length
+107,Runner and platformer,Bridge Builder Hero,Hold to extend a bridge to the next pillar,Moving Pillars,moving-pillars,the target drifts
+108,Runner and platformer,Bridge Builder Hero,Hold to extend a bridge to the next pillar,Under and Over,under-and-over,flip below for gems
+109,Runner and platformer,Bridge Builder Hero,Hold to extend a bridge to the next pillar,Heavy Hero,heavy-hero,long planks bend and fail
+110,Runner and platformer,Bridge Builder Hero,Hold to extend a bridge to the next pillar,Double Bridge,double-bridge,set angle and length
+111,Shooter,Space Blaster,Move and fire at waves from above,Comet Patrol,comet-patrol,clear formations
+112,Shooter,Space Blaster,Move and fire at waves from above,Asteroid Drift,asteroid-drift,"turn, thrust and split rocks"
+113,Shooter,Space Blaster,Move and fire at waves from above,Bullet Garden,bullet-garden,weave through dense patterns
+114,Shooter,Space Blaster,Move and fire at waves from above,Wingman Squad,wingman-squad,recruit ships as you go
+115,Shooter,Space Blaster,Move and fire at waves from above,Mothership,mothership,one long battle with stages
+116,Shooter,Arena Survivor,Move while weapons fire by themselves,Pumpkin Field,pumpkin-field,last ten minutes
+117,Shooter,Arena Survivor,Move while weapons fire by themselves,Tiny Arena,tiny-arena,the safe zone shrinks
+118,Shooter,Arena Survivor,Move while weapons fire by themselves,One Weapon,one-weapon,pick one and upgrade it
+119,Shooter,Arena Survivor,Move while weapons fire by themselves,Guard the Well,guard-the-well,protect a point
+120,Shooter,Arena Survivor,Move while weapons fire by themselves,Reverse Survivor,reverse-survivor,send monsters at a hero
+121,Shooter,Target Range,Aim and shoot targets from a fixed spot,Fairground Range,fairground-range,hit moving ducks
+122,Shooter,Target Range,Aim and shoot targets from a fixed spot,Sniper Wind,sniper-wind,allow for wind and drop
+123,Shooter,Target Range,Aim and shoot targets from a fixed spot,Trick Shot Range,trick-shot-range,bounce off plates
+124,Shooter,Target Range,Aim and shoot targets from a fixed spot,Reaction Range,reaction-range,friend or foe
+125,Shooter,Target Range,Aim and shoot targets from a fixed spot,Clay Sky,clay-sky,shoot clays in the air
+126,Shooter,Tank Duel,Drive and fire in small arenas,Bank Shot Tanks,bank-shot-tanks,shells bounce
+127,Shooter,Tank Duel,Drive and fire in small arenas,Mine Field Tanks,mine-field-tanks,lay and avoid mines
+128,Shooter,Tank Duel,Drive and fire in small arenas,Capture Tanks,capture-tanks,steal the flag
+129,Shooter,Tank Duel,Drive and fire in small arenas,Fog Tanks,fog-tanks,sound and tracks reveal enemies
+130,Shooter,Tank Duel,Drive and fire in small arenas,Tank Squad,tank-squad,command three tanks
+131,Shooter,Artillery,Set angle and power to hit across terrain,Valley Cannons,valley-cannons,take turns with a rival
+132,Shooter,Artillery,Set angle and power to hit across terrain,Castle Knockdown,castle-knockdown,topple walls in few shots
+133,Shooter,Artillery,Set angle and power to hit across terrain,Moving Target Cannons,moving-target-cannons,lead your shots
+134,Shooter,Artillery,Set angle and power to hit across terrain,Crater Valley,crater-valley,terrain is destroyed
+135,Shooter,Artillery,Set angle and power to hit across terrain,Supply Cannon,supply-cannon,fire crates to allies safely
+136,Shooter,Bubble Shooter,Fire coloured bubbles to match three,Reef Bubbles,reef-bubbles,clear the ceiling
+137,Shooter,Bubble Shooter,Fire coloured bubbles to match three,Spinning Bubbles,spinning-bubbles,a rotating cluster
+138,Shooter,Bubble Shooter,Fire coloured bubbles to match three,Rescue Bubbles,rescue-bubbles,free trapped fish
+139,Shooter,Bubble Shooter,Fire coloured bubbles to match three,Countdown Bubbles,countdown-bubbles,limited shots
+140,Shooter,Bubble Shooter,Fire coloured bubbles to match three,Bubble Siege,bubble-siege,bubbles advance on a wall
+141,Shooter,Paint Blaster,Cover surfaces with paint shots,Mural Blast,mural-blast,fill the outline
+142,Shooter,Paint Blaster,Cover surfaces with paint shots,Turf Blast,turf-blast,own more floor than rivals
+143,Shooter,Paint Blaster,Cover surfaces with paint shots,Mix Blast,mix-blast,combine colours to match
+144,Shooter,Paint Blaster,Cover surfaces with paint shots,Clean Up Crew,clean-up-crew,wash off spreading slime
+145,Shooter,Paint Blaster,Cover surfaces with paint shots,Stencil Blast,stencil-blast,avoid masked areas
+146,Sports,Football Kicks,Swipe to curve a ball at goal,Free Kick Hero,free-kick-hero,beat the wall
+147,Sports,Football Kicks,Swipe to curve a ball at goal,Penalty Shootout,penalty-shootout,shoot and save in turn
+148,Sports,Football Kicks,Swipe to curve a ball at goal,Keeper Hands,keeper-hands,only save
+149,Sports,Football Kicks,Swipe to curve a ball at goal,Crossbar Challenge,crossbar-challenge,hit exact targets
+150,Sports,Football Kicks,Swipe to curve a ball at goal,Dribble Street,dribble-street,weave past defenders
+151,Sports,Basketball,Flick a ball into a hoop,Hoop Streak,hoop-streak,score in a row
+152,Sports,Basketball,Flick a ball into a hoop,Moving Hoop,moving-hoop,the basket slides
+153,Sports,Basketball,Flick a ball into a hoop,Bank Only,bank-only,the ball must touch the board
+154,Sports,Basketball,Flick a ball into a hoop,Three Point Clock,three-point-clock,five racks in a minute
+155,Sports,Basketball,Flick a ball into a hoop,Dunk Climb,dunk-climb,jump hoop to hoop
+156,Sports,Tennis,Time swings to return a ball,Rally Court,rally-court,win a short match
+157,Sports,Tennis,Time swings to return a ball,Wall Tennis,wall-tennis,survive against a wall
+158,Sports,Tennis,Time swings to return a ball,Table Tennis,table-tennis,fast small table
+159,Sports,Tennis,Time swings to return a ball,Target Tennis,target-tennis,hit marked zones
+160,Sports,Tennis,Time swings to return a ball,Beach Volley,beach-volley,three touches with a partner
+161,Sports,Mini Golf,Aim and putt to the hole,Windmill Golf,windmill-golf,timed obstacles
+162,Sports,Mini Golf,Aim and putt to the hole,Ice Golf,ice-golf,little friction
+163,Sports,Mini Golf,Aim and putt to the hole,Portal Golf,portal-golf,linked holes
+164,Sports,Mini Golf,Aim and putt to the hole,Gravity Golf,gravity-golf,planets bend the ball
+165,Sports,Mini Golf,Aim and putt to the hole,One Shot Golf,one-shot-golf,single stroke puzzles
+166,Sports,Bowling,Roll a ball at pins,Ten Pin Lodge,ten-pin-lodge,full ten frames
+167,Sports,Bowling,Roll a ball at pins,Spare Lab,spare-lab,clear tricky splits
+168,Sports,Bowling,Roll a ball at pins,Obstacle Lane,obstacle-lane,ramps and bumpers
+169,Sports,Bowling,Roll a ball at pins,Giant Bowl,giant-bowl,the ball grows as it rolls
+170,Sports,Bowling,Roll a ball at pins,Curling Rink,curling-rink,sweep to stop on target
+171,Sports,Archery,"Hold, aim and release an arrow",Meadow Archery,meadow-archery,score rings
+172,Sports,Archery,"Hold, aim and release an arrow",Horseback Archery,horseback-archery,aim while riding
+173,Sports,Archery,"Hold, aim and release an arrow",Apple Archery,apple-archery,split small targets with care
+174,Sports,Archery,"Hold, aim and release an arrow",Wind Archery,wind-archery,read flags
+175,Sports,Archery,"Hold, aim and release an arrow",Archer Duel,archer-duel,turn-based arc shots
+176,Sports,Pool Table,Strike balls with a cue,Eight Ball Lodge,eight-ball-lodge,beat a rival
+177,Sports,Pool Table,Strike balls with a cue,Nine in Order,nine-in-order,lowest ball first
+178,Sports,Pool Table,Strike balls with a cue,Trick Pool,trick-pool,solve set-ups
+179,Sports,Pool Table,Strike balls with a cue,Snooker Short,snooker-short,alternate red and colour
+180,Sports,Pool Table,Strike balls with a cue,Air Hockey,air-hockey,fast paddle duel
+181,Sports,Track and Field,Tap rhythmically and time actions,Hundred Metres,hundred-metres,steady tapping
+182,Sports,Track and Field,Tap rhythmically and time actions,Hurdle Rhythm,hurdle-rhythm,jump on beat
+183,Sports,Track and Field,Tap rhythmically and time actions,Long Jump Lab,long-jump-lab,speed and angle
+184,Sports,Track and Field,Tap rhythmically and time actions,Javelin Arc,javelin-arc,release timing
+185,Sports,Track and Field,Tap rhythmically and time actions,Decathlon Dash,decathlon-dash,all events with stamina
+186,Physics,Slingshot,Pull back and launch at structures,Fort Flinger,fort-flinger,knock out targets
+187,Physics,Slingshot,Pull back and launch at structures,Glass Fort,glass-fort,break only the glass
+188,Physics,Slingshot,Pull back and launch at structures,Bouncy Flinger,bouncy-flinger,use walls
+189,Physics,Slingshot,Pull back and launch at structures,Chain Flinger,chain-flinger,one shot triggers the rest
+190,Physics,Slingshot,Pull back and launch at structures,Feed the Beast,feed-the-beast,land food in moving mouths
+191,Physics,Rope Cutter,Cut ropes so objects fall right,Snack Drop,snack-drop,feed the frog
+192,Physics,Rope Cutter,Cut ropes so objects fall right,Balloon Rope,balloon-rope,some things float up
+193,Physics,Rope Cutter,Cut ropes so objects fall right,Pendulum Cut,pendulum-cut,time the swing
+194,Physics,Rope Cutter,Cut ropes so objects fall right,Twin Drop,twin-drop,guide two objects
+195,Physics,Rope Cutter,Cut ropes so objects fall right,Elastic Drop,elastic-drop,ropes that snap back
+196,Physics,Marble Run,Guide a marble by tilting or placing track,Tilt Maze,tilt-maze,tip the board
+197,Physics,Marble Run,Guide a marble by tilting or placing track,Track Layer,track-layer,place missing pieces
+198,Physics,Marble Run,Guide a marble by tilting or placing track,Marble Race,marble-race,pick and nudge a marble
+199,Physics,Marble Run,Guide a marble by tilting or placing track,Colour Sorter Run,colour-sorter-run,flip gates to sort
+200,Physics,Marble Run,Guide a marble by tilting or placing track,Balance Beam Ball,balance-beam-ball,narrow paths in the sky
+201,Physics,Bridge Engineer,Build a structure that carries a load,Timber Bridge,timber-bridge,cross with a budget
+202,Physics,Bridge Engineer,Build a structure that carries a load,Draw Bridge,draw-bridge,open for boats
+203,Physics,Bridge Engineer,Build a structure that carries a load,Quake Tower,quake-tower,survive shaking
+204,Physics,Bridge Engineer,Build a structure that carries a load,Ramp Maker,ramp-maker,launch cars over
+205,Physics,Bridge Engineer,Build a structure that carries a load,Domino Planner,domino-planner,topple all with one push
+206,Physics,Water Flow,Direct liquid to where it is needed,Dig the Channel,dig-the-channel,carve sand
+207,Physics,Water Flow,Direct liquid to where it is needed,Pipe Turner,pipe-turner,rotate pipes before water arrives
+208,Physics,Water Flow,Direct liquid to where it is needed,Lava Meets Water,lava-meets-water,make stone paths
+209,Physics,Water Flow,Direct liquid to where it is needed,Fill the Glass,fill-the-glass,draw lines to steer
+210,Physics,Water Flow,Direct liquid to where it is needed,Dam Keeper,dam-keeper,hold levels with gates
+211,Physics,Pinball,Flip a ball around a table,Forest Pinball,forest-pinball,high score table
+212,Physics,Pinball,Flip a ball around a table,Quest Pinball,quest-pinball,complete missions in order
+213,Physics,Pinball,Flip a ball around a table,Peg Drop,peg-drop,aim once and watch it fall
+214,Physics,Pinball,Flip a ball around a table,Multiball Mine,multiball-mine,many balls at once
+215,Physics,Pinball,Flip a ball around a table,Pinball Siege,pinball-siege,the ball defends a castle
+216,Physics,Wrecking Site,Demolish buildings efficiently,Wrecking Ball,wrecking-ball,swing a crane
+217,Physics,Wrecking Site,Demolish buildings efficiently,Charge Planner,charge-planner,place few explosives
+218,Physics,Wrecking Site,Demolish buildings efficiently,Safe Demolition,safe-demolition,keep the neighbour standing
+219,Physics,Wrecking Site,Demolish buildings efficiently,Tower Pull,tower-pull,remove blocks without collapse
+220,Physics,Wrecking Site,Demolish buildings efficiently,Truck Smash,truck-smash,ram for points
+221,Physics,Orbit Launcher,Use gravity to steer a craft,Slingshot Orbit,slingshot-orbit,reach the planet
+222,Physics,Orbit Launcher,Use gravity to steer a craft,Moon Lander,moon-lander,soft landing on low fuel
+223,Physics,Orbit Launcher,Use gravity to steer a craft,Orbit Hopper,orbit-hopper,jump ring to ring
+224,Physics,Orbit Launcher,Use gravity to steer a craft,Satellite Stack,satellite-stack,avoid collisions as more launch
+225,Physics,Orbit Launcher,Use gravity to steer a craft,Comet Catcher,comet-catcher,pull comets into rings
+226,Logic puzzle,Box Pusher,Push crates onto marks,Warehouse Push,warehouse-push,classic crates
+227,Logic puzzle,Box Pusher,Push crates onto marks,Ice Crates,ice-crates,crates slide until stopped
+228,Logic puzzle,Box Pusher,Push crates onto marks,Twin Pusher,twin-pusher,two workers move together
+229,Logic puzzle,Box Pusher,Push crates onto marks,Pull and Push,pull-and-push,a magnet lets you pull
+230,Logic puzzle,Box Pusher,Push crates onto marks,Heavy and Light,heavy-and-light,crates need different strength
+231,Logic puzzle,Sliding Blocks,Slide pieces to free a path,Parking Jam,parking-jam,free the red car
+232,Logic puzzle,Sliding Blocks,Slide pieces to free a path,Number Slide,number-slide,order the tiles
+233,Logic puzzle,Sliding Blocks,Slide pieces to free a path,Klotski Castle,klotski-castle,get the king out
+234,Logic puzzle,Sliding Blocks,Slide pieces to free a path,Picture Slide,picture-slide,rebuild a scene
+235,Logic puzzle,Sliding Blocks,Slide pieces to free a path,Ice Slide,ice-slide,glide until you hit a wall
+236,Logic puzzle,Number Grid,Fill a grid by logic,Sudoku Grove,sudoku-grove,nine by nine
+237,Logic puzzle,Number Grid,Fill a grid by logic,Mini Sudoku Sprint,mini-sudoku-sprint,quick six by six
+238,Logic puzzle,Number Grid,Fill a grid by logic,Killer Cages,killer-cages,sums in cages
+239,Logic puzzle,Number Grid,Fill a grid by logic,Skyscraper Grid,skyscraper-grid,count visible towers
+240,Logic puzzle,Number Grid,Fill a grid by logic,Greater Grid,greater-grid,obey inequality signs
+241,Logic puzzle,Picture Logic,Reveal a picture from number clues,Pixel Orchard,pixel-orchard,row and column clues
+242,Logic puzzle,Picture Logic,Reveal a picture from number clues,Colour Pixels,colour-pixels,several colours
+243,Logic puzzle,Picture Logic,Reveal a picture from number clues,Mine Meadow,mine-meadow,flag hidden mines
+244,Logic puzzle,Picture Logic,Reveal a picture from number clues,Hex Mines,hex-mines,six neighbours
+245,Logic puzzle,Picture Logic,Reveal a picture from number clues,Island Logic,island-logic,split land and sea by numbers
+246,Logic puzzle,Line Connector,Draw paths that obey rules,Flow Garden,flow-garden,join pairs and fill all
+247,Logic puzzle,Line Connector,Draw paths that obey rules,One Stroke,one-stroke,draw without lifting
+248,Logic puzzle,Line Connector,Draw paths that obey rules,Loop Fence,loop-fence,one closed loop
+249,Logic puzzle,Line Connector,Draw paths that obey rules,Bridge Isles,bridge-isles,link islands by count
+250,Logic puzzle,Line Connector,Draw paths that obey rules,Train Tracks,train-tracks,lay track through stations
+251,Logic puzzle,Light Beam,Bend beams with mirrors,Mirror Temple,mirror-temple,light every crystal
+252,Logic puzzle,Light Beam,Bend beams with mirrors,Prism Temple,prism-temple,split and mix colours
+253,Logic puzzle,Light Beam,Bend beams with mirrors,Light Switch,light-switch,toggle neighbours off
+254,Logic puzzle,Light Beam,Bend beams with mirrors,Shadow Shape,shadow-shape,turn objects to cast a shape
+255,Logic puzzle,Light Beam,Bend beams with mirrors,Beam Stealth,beam-stealth,keep out of beams
+256,Logic puzzle,Colour Sort,Pour or move colours into sets,Potion Pour,potion-pour,sort liquids
+257,Logic puzzle,Colour Sort,Pour or move colours into sets,Ring Sort,ring-sort,move rings on poles
+258,Logic puzzle,Colour Sort,Pour or move colours into sets,Bird Sort,bird-sort,flocks fly when complete
+259,Logic puzzle,Colour Sort,Pour or move colours into sets,Bolt Sort,bolt-sort,unscrew plates in order
+260,Logic puzzle,Colour Sort,Pour or move colours into sets,Hidden Sort,hidden-sort,colours are masked until uncovered
+261,Logic puzzle,River Crossing,Move a group under constraints,Fox and Goose Ferry,fox-and-goose-ferry,who can be left alone
+262,Logic puzzle,River Crossing,Move a group under constraints,Torch Bridge,torch-bridge,cross in limited minutes
+263,Logic puzzle,River Crossing,Move a group under constraints,Lift Logic,lift-logic,carry visitors with rules
+264,Logic puzzle,River Crossing,Move a group under constraints,Seat Planner,seat-planner,seat fussy guests
+265,Logic puzzle,River Crossing,Move a group under constraints,Tower of Discs,tower-of-discs,move discs by size
+266,Match and merge,Tile Swapper,Swap neighbours to line up three,Fruit Swap,fruit-swap,reach the score
+267,Match and merge,Tile Swapper,Swap neighbours to line up three,Ice Swap,ice-swap,break frozen tiles
+268,Match and merge,Tile Swapper,Swap neighbours to line up three,Dig Swap,dig-swap,clear a way down
+269,Match and merge,Tile Swapper,Swap neighbours to line up three,Battle Swap,battle-swap,matches power attacks
+270,Match and merge,Tile Swapper,Swap neighbours to line up three,Swap by Moon,swap-by-moon,gravity changes direction
+271,Match and merge,Falling Blocks,Fit falling shapes into rows,Timber Fall,timber-fall,clear lines
+272,Match and merge,Falling Blocks,Fit falling shapes into rows,Block Garden,block-garden,"place shapes on a grid, no falling"
+273,Match and merge,Falling Blocks,Fit falling shapes into rows,Hex Fall,hex-fall,rotate the hexagon beneath
+274,Match and merge,Falling Blocks,Fit falling shapes into rows,Sticky Fall,sticky-fall,blocks fall apart by colour
+275,Match and merge,Falling Blocks,Fit falling shapes into rows,Sand Fall,sand-fall,shapes crumble into grains
+276,Match and merge,Number Merger,Slide equal numbers together,Double Tiles,double-tiles,reach the target
+277,Match and merge,Number Merger,Slide equal numbers together,Merge Drop,merge-drop,drop numbers in columns
+278,Match and merge,Number Merger,Slide equal numbers together,Hex Double,hex-double,six directions
+279,Match and merge,Number Merger,Slide equal numbers together,Subtract Tiles,subtract-tiles,get down to zero
+280,Match and merge,Number Merger,Slide equal numbers together,Merge Snake,merge-snake,number tail absorbs smaller
+281,Match and merge,Object Merger,Drop items; two alike become a bigger one,Melon Tumble,melon-tumble,physics bucket
+282,Match and merge,Object Merger,Drop items; two alike become a bigger one,Planet Tumble,planet-tumble,round gravity well
+283,Match and merge,Object Merger,Drop items; two alike become a bigger one,Pet Tumble,pet-tumble,animals wriggle
+284,Match and merge,Object Merger,Drop items; two alike become a bigger one,Merge Orders,merge-orders,make what customers ask
+285,Match and merge,Object Merger,Drop items; two alike become a bigger one,Merge Defence,merge-defence,merged towers fight
+286,Match and merge,Tile Collector,Pick matching tiles from layered piles,Three in the Tray,three-in-the-tray,limited tray
+287,Match and merge,Tile Collector,Pick matching tiles from layered piles,Mahjong Meadow,mahjong-meadow,free pairs only
+288,Match and merge,Tile Collector,Pick matching tiles from layered piles,Room Finder,room-finder,find real objects in a heap
+289,Match and merge,Tile Collector,Pick matching tiles from layered piles,Linked Pairs,linked-pairs,join by a path with two bends
+290,Match and merge,Tile Collector,Pick matching tiles from layered piles,Tray Race,tray-race,beat a rival to the same pile
+291,Match and merge,Tap Blaster,Tap groups of one colour,Block Pop,block-pop,big groups score more
+292,Match and merge,Tap Blaster,Tap groups of one colour,Toy Pop,toy-pop,combine boosters
+293,Match and merge,Tap Blaster,Tap groups of one colour,Rising Pop,rising-pop,rows push up
+294,Match and merge,Tap Blaster,Tap groups of one colour,Exact Pop,exact-pop,clear the entire board
+295,Match and merge,Tap Blaster,Tap groups of one colour,Balloon Chain,balloon-chain,one tap starts a chain
+296,Match and merge,Jam Sorter,Send vehicles or people out in the right order,Bus Stop Jam,bus-stop-jam,match riders to buses
+297,Match and merge,Jam Sorter,Send vehicles or people out in the right order,Arrow Jam,arrow-jam,cars leave only forward
+298,Match and merge,Jam Sorter,Send vehicles or people out in the right order,Yarn Jam,yarn-jam,unwind wool in order
+299,Match and merge,Jam Sorter,Send vehicles or people out in the right order,Dock Jam,dock-jam,load ships by colour
+300,Match and merge,Jam Sorter,Send vehicles or people out in the right order,Lift Jam,lift-jam,fill lifts by floor
+301,Board,Chess,Move pieces to trap the king,Chess Lodge,chess-lodge,full game at three levels
+302,Board,Chess,Move pieces to trap the king,Mate Finder,mate-finder,solve in one to three
+303,Board,Chess,Move pieces to trap the king,Mini Chess,mini-chess,small board
+304,Board,Chess,Move pieces to trap the king,Pawn Rush,pawn-rush,pawns only race
+305,Board,Chess,Move pieces to trap the king,Solo Chess,solo-chess,capture until one remains
+306,Board,Draughts,Jump over rival pieces,Village Draughts,village-draughts,standard board
+307,Board,Draughts,Jump over rival pieces,Flying Kings,flying-kings,long-range kings
+308,Board,Draughts,Jump over rival pieces,Giveaway Draughts,giveaway-draughts,lose all to win
+309,Board,Draughts,Jump over rival pieces,Fox Hunt,fox-hunt,one against four
+310,Board,Draughts,Jump over rival pieces,Draughts Puzzles,draughts-puzzles,find the winning jump
+311,Board,Disc Flipper,Trap discs to flip them,Flip Isle,flip-isle,own the most
+312,Board,Disc Flipper,Trap discs to flip them,Corner Block Flip,corner-block-flip,corners missing
+313,Board,Disc Flipper,Trap discs to flip them,Tiny Flip,tiny-flip,quick six by six
+314,Board,Disc Flipper,Trap discs to flip them,Reverse Flip,reverse-flip,own the fewest
+315,Board,Disc Flipper,Trap discs to flip them,Bomb Flip,bomb-flip,some squares explode
+316,Board,Four in a Row,Line up pieces,Drop Four,drop-four,classic drop
+317,Board,Four in a Row,Line up pieces,Pop Out Four,pop-out-four,remove from the bottom
+318,Board,Four in a Row,Line up pieces,Five on Stone,five-on-stone,place five in a line
+319,Board,Four in a Row,Line up pieces,Twist Five,twist-five,rotate a quarter each turn
+320,Board,Four in a Row,Line up pieces,Three Deep,three-deep,play in a cube
+321,Board,Small Go,Surround territory,Pond Go,pond-go,nine by nine
+322,Board,Small Go,Surround territory,Capture Go,capture-go,first capture wins
+323,Board,Small Go,Surround territory,Go Problems,go-problems,save or capture groups
+324,Board,Small Go,Surround territory,Hex Path,hex-path,link your two sides
+325,Board,Small Go,Surround territory,Fence Boxes,fence-boxes,close squares by drawing lines
+326,Board,Dice Track,Race pieces round a track,Four Corners,four-corners,bring four home
+327,Board,Dice Track,Race pieces round a track,Ladders and Slides,ladders-and-slides,with choice cards
+328,Board,Dice Track,Race pieces round a track,Backgammon Bay,backgammon-bay,race and block
+329,Board,Dice Track,Race pieces round a track,Goose Trail,goose-trail,event squares
+330,Board,Dice Track,Race pieces round a track,Tactical Track,tactical-track,choose from three dice
+331,Board,Sea Battle,Find a hidden fleet by guessing squares,Hidden Fleet,hidden-fleet,take turns
+332,Board,Sea Battle,Find a hidden fleet by guessing squares,Sonar Fleet,sonar-fleet,clues give distance
+333,Board,Sea Battle,Find a hidden fleet by guessing squares,Moving Fleet,moving-fleet,ships drift
+334,Board,Sea Battle,Find a hidden fleet by guessing squares,Solo Fleet Logic,solo-fleet-logic,deduce by row counts
+335,Board,Sea Battle,Find a hidden fleet by guessing squares,Treasure Fleet,treasure-fleet,dig for chests with hints
+336,Board,Tile Layer,Place tiles for matching edges,Meadow Tiles,meadow-tiles,grow a landscape
+337,Board,Tile Layer,Place tiles for matching edges,Domino Table,domino-table,match ends
+338,Board,Tile Layer,Place tiles for matching edges,Triangle Tiles,triangle-tiles,three-sided matches
+339,Board,Tile Layer,Place tiles for matching edges,Kingdom Tiles,kingdom-tiles,score areas times crowns
+340,Board,Tile Layer,Place tiles for matching edges,Rummy Tiles,rummy-tiles,arrange runs and sets
+341,Card and dice,Solitaire,Sort a deck by rule,Klondike Cabin,klondike-cabin,classic layout
+342,Card and dice,Solitaire,Sort a deck by rule,Spider Cabin,spider-cabin,build full runs
+343,Card and dice,Solitaire,Sort a deck by rule,Free Cell Cabin,free-cell-cabin,four spare spaces
+344,Card and dice,Solitaire,Sort a deck by rule,Pyramid Cabin,pyramid-cabin,pairs that make thirteen
+345,Card and dice,Solitaire,Sort a deck by rule,Three Peaks,three-peaks,one up or one down
+346,Card and dice,Trick Taking,Follow suit to win rounds,Hearts Hollow,hearts-hollow,avoid points
+347,Card and dice,Trick Taking,Follow suit to win rounds,Spade Hollow,spade-hollow,bid your tricks
+348,Card and dice,Trick Taking,Follow suit to win rounds,Trump Hollow,trump-hollow,a partner and trumps
+349,Card and dice,Trick Taking,Follow suit to win rounds,Misere Hollow,misere-hollow,win nothing
+350,Card and dice,Trick Taking,Follow suit to win rounds,Solo Trick Puzzle,solo-trick-puzzle,known hands to solve
+351,Card and dice,Shedding,Empty your hand first,Colour Clash,colour-clash,match colour or number
+352,Card and dice,Shedding,Empty your hand first,Crazy Eights Camp,crazy-eights-camp,eights are wild
+353,Card and dice,Shedding,Empty your hand first,Climbing Cards,climbing-cards,beat the last play
+354,Card and dice,Shedding,Empty your hand first,Bluff Barn,bluff-barn,lie about cards
+355,Card and dice,Shedding,Empty your hand first,Speed Piles,speed-piles,"no turns, just speed"
+356,Card and dice,Twenty-One,Get close to a total with no stakes,Campfire Twenty-One,campfire-twenty-one,beat the dealer
+357,Card and dice,Twenty-One,Get close to a total with no stakes,Column Twenty-One,column-twenty-one,fill five columns
+358,Card and dice,Twenty-One,Get close to a total with no stakes,Dungeon Twenty-One,dungeon-twenty-one,totals deal damage
+359,Card and dice,Twenty-One,Get close to a total with no stakes,Dice Twenty-One,dice-twenty-one,roll or stop
+360,Card and dice,Twenty-One,Get close to a total with no stakes,Path Twenty-One,path-twenty-one,walk a card grid
+361,Card and dice,Dice Roller,Keep and re-roll dice,Five Dice Lodge,five-dice-lodge,fill a score sheet
+362,Card and dice,Dice Roller,Keep and re-roll dice,Pig Pen,pig-pen,push your luck
+363,Card and dice,Dice Roller,Keep and re-roll dice,Dice Farm,dice-farm,trade animals
+364,Card and dice,Dice Roller,Keep and re-roll dice,Dice Knights,dice-knights,dice are attacks
+365,Card and dice,Dice Roller,Keep and re-roll dice,Dice Builder,dice-builder,buy better faces
+366,Card and dice,Deck Builder,Improve a deck between fights,Ember Deck,ember-deck,climb a tower
+367,Card and dice,Deck Builder,Improve a deck between fights,Garden Deck,garden-deck,grow plants not fights
+368,Card and dice,Deck Builder,Improve a deck between fights,Pirate Deck,pirate-deck,crew and cannons
+369,Card and dice,Deck Builder,Improve a deck between fights,Ten Card Deck,ten-card-deck,tiny deck only
+370,Card and dice,Deck Builder,Improve a deck between fights,Draft Duel,draft-duel,pick then play
+371,Card and dice,Poker Patterns,Make hands from cards without betting,Hand Grid,hand-grid,score rows and columns
+372,Card and dice,Poker Patterns,Make hands from cards without betting,Joker Ladder,joker-ladder,rule-changing cards
+373,Card and dice,Poker Patterns,Make hands from cards without betting,Poker Swap,poker-swap,match-style hands
+374,Card and dice,Poker Patterns,Make hands from cards without betting,Poker Drop,poker-drop,falling cards
+375,Card and dice,Poker Patterns,Make hands from cards without betting,Poker Quest,poker-quest,hands fight monsters
+376,Strategy and defence,Path Defence,Build towers beside a route,Toy Defence,toy-defence,stop the parade
+377,Strategy and defence,Path Defence,Build towers beside a route,Maze Defence,maze-defence,towers shape the route
+378,Strategy and defence,Path Defence,Build towers beside a route,Bee Defence,bee-defence,hive with few cells
+379,Strategy and defence,Path Defence,Build towers beside a route,Two Gate Defence,two-gate-defence,attackers from both sides
+380,Strategy and defence,Path Defence,Build towers beside a route,Hero Defence,hero-defence,move a hero between towers
+381,Strategy and defence,Lane Defence,Place defenders in rows,Garden Lanes,garden-lanes,plants against bugs
+382,Strategy and defence,Lane Defence,Place defenders in rows,Snow Lanes,snow-lanes,walls of ice melt
+383,Strategy and defence,Lane Defence,Place defenders in rows,Pirate Lanes,pirate-lanes,boats in water rows
+384,Strategy and defence,Lane Defence,Place defenders in rows,Conveyor Lanes,conveyor-lanes,units arrive by chance
+385,Strategy and defence,Lane Defence,Place defenders in rows,Reverse Lanes,reverse-lanes,you are the attackers
+386,Strategy and defence,Lane Push,Send units to break the rival base,Castle Push,castle-push,earn and send
+387,Strategy and defence,Lane Push,Send units to break the rival base,Card Push,card-push,units from a hand
+388,Strategy and defence,Lane Push,Send units to break the rival base,Age Push,age-push,advance through eras
+389,Strategy and defence,Lane Push,Send units to break the rival base,Two Lane Push,two-lane-push,split your army
+390,Strategy and defence,Lane Push,Send units to break the rival base,Robot Push,robot-push,design your unit
+391,Strategy and defence,Grid Tactics,Move a squad turn by turn,Squad Hollow,squad-hollow,small battles
+392,Strategy and defence,Grid Tactics,Move a squad turn by turn,Chess Knights Tactics,chess-knights-tactics,move like chess pieces
+393,Strategy and defence,Grid Tactics,Move a squad turn by turn,Push Tactics,push-tactics,shove foes into hazards
+394,Strategy and defence,Grid Tactics,Move a squad turn by turn,Stealth Tactics,stealth-tactics,avoid sight cones
+395,Strategy and defence,Grid Tactics,Move a squad turn by turn,Rescue Tactics,rescue-tactics,carry villagers out
+396,Strategy and defence,Territory,Grow control over a map,Node Conquest,node-conquest,send troops between bases
+397,Strategy and defence,Territory,Grow control over a map,Hex Realms,hex-realms,capture and defend land
+398,Strategy and defence,Territory,Grow control over a map,Colour Flood,colour-flood,flood from your corner
+399,Strategy and defence,Territory,Grow control over a map,Trail Claim,trail-claim,loop around land to own it
+400,Strategy and defence,Territory,Grow control over a map,Dice Realms,dice-realms,dice fight on borders
+401,Strategy and defence,City Builder,Place buildings for bonuses,Pocket Town,pocket-town,neighbour bonuses
+402,Strategy and defence,City Builder,Place buildings for bonuses,Island Town,island-town,limited land shapes
+403,Strategy and defence,City Builder,Place buildings for bonuses,Vertical Town,vertical-town,stack floors
+404,Strategy and defence,City Builder,Place buildings for bonuses,Railway Town,railway-town,link stations as demand grows
+405,Strategy and defence,City Builder,Place buildings for bonuses,Night Town,night-town,balance power use
+406,Strategy and defence,Auto Battler,Arrange a team then watch,Pet Battle Line,pet-battle-line,order matters
+407,Strategy and defence,Auto Battler,Arrange a team then watch,Toy Army Grid,toy-army-grid,positions matter
+408,Strategy and defence,Auto Battler,Arrange a team then watch,Merge Battle Line,merge-battle-line,combine to upgrade
+409,Strategy and defence,Auto Battler,Arrange a team then watch,Budget Battle,budget-battle,solve with fixed gold
+410,Strategy and defence,Auto Battler,Arrange a team then watch,Backpack Battle,backpack-battle,pack items for effect
+411,Strategy and defence,Wave Commander,Direct a group in real time,Shepherd Commander,shepherd-commander,herd with a dog
+412,Strategy and defence,Wave Commander,Direct a group in real time,Ant Commander,ant-commander,draw trails
+413,Strategy and defence,Wave Commander,Direct a group in real time,Fire Crew,fire-crew,place crews as fire spreads
+414,Strategy and defence,Wave Commander,Direct a group in real time,Fleet Commander,fleet-commander,draw ship routes to harbour
+415,Strategy and defence,Wave Commander,Direct a group in real time,Air Traffic,air-traffic,guide planes without crashes
+416,Management and idle,Restaurant Rush,Serve orders before patience runs out,Burger Counter,burger-counter,stack to order
+417,Management and idle,Restaurant Rush,Serve orders before patience runs out,Noodle Bar,noodle-bar,time the boil
+418,Management and idle,Restaurant Rush,Serve orders before patience runs out,Pizza Slicer,pizza-slicer,cut to fair shares
+419,Management and idle,Restaurant Rush,Serve orders before patience runs out,Bakery Shift,bakery-shift,plan the oven
+420,Management and idle,Restaurant Rush,Serve orders before patience runs out,Food Truck Map,food-truck-map,choose streets and stock
+421,Management and idle,Farm Keeper,"Plant, grow and sell",Sunny Plot,sunny-plot,seasons and crops
+422,Management and idle,Farm Keeper,"Plant, grow and sell",Greenhouse,greenhouse,mix flowers for new colours
+423,Management and idle,Farm Keeper,"Plant, grow and sell",Ranch Keeper,ranch-keeper,feed and tidy animals
+424,Management and idle,Farm Keeper,"Plant, grow and sell",Fish Farm,fish-farm,balance a pond
+425,Management and idle,Farm Keeper,"Plant, grow and sell",Farm Orders,farm-orders,deliver by train time
+426,Management and idle,Shop Keeper,Set stock and prices,Corner Shop,corner-shop,watch demand
+427,Management and idle,Shop Keeper,Set stock and prices,Potion Shop,potion-shop,brew what heroes need
+428,Management and idle,Shop Keeper,Set stock and prices,Antique Shop,antique-shop,spot fakes
+429,Management and idle,Shop Keeper,Set stock and prices,Market Trader,market-trader,buy low between towns
+430,Management and idle,Shop Keeper,Set stock and prices,Toy Repair Shop,toy-repair-shop,fix items by steps
+431,Management and idle,Idle Miner,Grow income by upgrades,Deep Mine,deep-mine,lifts and carts
+432,Management and idle,Idle Miner,Grow income by upgrades,Cookie Works,cookie-works,tap and automate
+433,Management and idle,Idle Miner,Grow income by upgrades,Star Factory,star-factory,chain machines
+434,Management and idle,Idle Miner,Grow income by upgrades,Idle Aquarium,idle-aquarium,collect fish
+435,Management and idle,Idle Miner,Grow income by upgrades,Monster Lab Idle,monster-lab-idle,combine creatures
+436,Management and idle,Factory Lines,Route goods on belts,Belt Works,belt-works,make the recipe
+437,Management and idle,Factory Lines,Route goods on belts,Sorting Office,sorting-office,split parcels
+438,Management and idle,Factory Lines,Route goods on belts,Colour Mixer Works,colour-mixer-works,paint to order
+439,Management and idle,Factory Lines,Route goods on belts,Compact Works,compact-works,smallest space
+440,Management and idle,Factory Lines,Route goods on belts,Overload Works,overload-works,speed keeps rising
+441,Management and idle,Hotel and Transport,Keep visitors moving,Lakeside Hotel,lakeside-hotel,clean and check in
+442,Management and idle,Hotel and Transport,Keep visitors moving,Lift Operator,lift-operator,shortest waits
+443,Management and idle,Hotel and Transport,Keep visitors moving,Bus Network,bus-network,draw lines
+444,Management and idle,Hotel and Transport,Keep visitors moving,Airport Gates,airport-gates,assign planes
+445,Management and idle,Hotel and Transport,Keep visitors moving,Theme Park,theme-park,place rides and paths
+446,Management and idle,Cosy Tidy,"Clean, sort and arrange",Pressure Wash,pressure-wash,spray away grime
+447,Management and idle,Cosy Tidy,"Clean, sort and arrange",Shelf Tidy,shelf-tidy,sort by hidden rule
+448,Management and idle,Cosy Tidy,"Clean, sort and arrange",Unpack the Room,unpack-the-room,fit belongings
+449,Management and idle,Cosy Tidy,"Clean, sort and arrange",Garden Trim,garden-trim,cut hedges to shape
+450,Management and idle,Cosy Tidy,"Clean, sort and arrange",Suitcase Packer,suitcase-packer,fit all items
+451,Adventure and survival,Dungeon Crawler,Explore rooms and fight,Crypt Steps,crypt-steps,turn-based floors
+452,Adventure and survival,Dungeon Crawler,Explore rooms and fight,Crypt Dash,crypt-dash,dash attacks only
+453,Adventure and survival,Dungeon Crawler,Explore rooms and fight,Card Crypt,card-crypt,a grid of cards is the dungeon
+454,Adventure and survival,Dungeon Crawler,Explore rooms and fight,Torch Crypt,torch-crypt,light runs down
+455,Adventure and survival,Dungeon Crawler,Explore rooms and fight,Shop Crypt,shop-crypt,sell loot between floors
+456,Adventure and survival,Fishing,"Cast, hook and reel",Lake Cast,lake-cast,keep line tension
+457,Adventure and survival,Fishing,"Cast, hook and reel",Deep Hook,deep-hook,steer the hook down and up
+458,Adventure and survival,Fishing,"Cast, hook and reel",Ice Fishing,ice-fishing,feel for bites
+459,Adventure and survival,Fishing,"Cast, hook and reel",Spear Reef,spear-reef,dive and aim
+460,Adventure and survival,Fishing,"Cast, hook and reel",Fish Album,fish-album,right bait and hour
+461,Adventure and survival,Treasure Digger,Dig with limited energy,Desert Dig,desert-dig,find relics
+462,Adventure and survival,Treasure Digger,Dig with limited energy,Drill Core,drill-core,fuel and cargo
+463,Adventure and survival,Treasure Digger,Dig with limited energy,Fossil Brush,fossil-brush,uncover without damage
+464,Adventure and survival,Treasure Digger,Dig with limited energy,Hot and Cold Dig,hot-and-cold-dig,distance clues
+465,Adventure and survival,Treasure Digger,Dig with limited energy,Cave Escape Dig,cave-escape-dig,flooding tunnels
+466,Adventure and survival,Island Survivor,Gather and craft to last,Raft Days,raft-days,catch drifting goods
+467,Adventure and survival,Island Survivor,Gather and craft to last,Winter Camp,winter-camp,keep the fire
+468,Adventure and survival,Island Survivor,Gather and craft to last,Island Craft,island-craft,build a boat to leave
+469,Adventure and survival,Island Survivor,Gather and craft to last,Space Wreck,space-wreck,oxygen and repairs
+470,Adventure and survival,Island Survivor,Gather and craft to last,Desert Caravan,desert-caravan,ration a journey
+471,Adventure and survival,Escape Room,Find clues and unlock the exit,Study Escape,study-escape,search and combine
+472,Adventure and survival,Escape Room,Find clues and unlock the exit,Submarine Escape,submarine-escape,fix machines
+473,Adventure and survival,Escape Room,Find clues and unlock the exit,Clock Tower Escape,clock-tower-escape,change time
+474,Adventure and survival,Escape Room,Find clues and unlock the exit,Museum Escape,museum-escape,avoid alarms
+475,Adventure and survival,Escape Room,Find clues and unlock the exit,Two Room Escape,two-room-escape,rooms affect each other
+476,Adventure and survival,Stealth Heist,Sneak past guards,Museum Cat,museum-cat,grab and go
+477,Adventure and survival,Stealth Heist,Sneak past guards,Guard Dog Heist,guard-dog-heist,noise matters
+478,Adventure and survival,Stealth Heist,Sneak past guards,Disguise Heist,disguise-heist,swap outfits
+479,Adventure and survival,Stealth Heist,Sneak past guards,Laser Heist,laser-heist,timed grids
+480,Adventure and survival,Stealth Heist,Sneak past guards,Toy Heist,toy-heist,hide as an object
+481,Adventure and survival,Monster Tamer,"Find, befriend and battle creatures",Meadow Tamer,meadow-tamer,type match-ups
+482,Adventure and survival,Monster Tamer,"Find, befriend and battle creatures",Tamer Photo Safari,tamer-photo-safari,photograph rare ones
+483,Adventure and survival,Monster Tamer,"Find, befriend and battle creatures",Egg Tamer,egg-tamer,hatch and raise
+484,Adventure and survival,Monster Tamer,"Find, befriend and battle creatures",Tamer League,tamer-league,draft battle ladder
+485,Adventure and survival,Monster Tamer,"Find, befriend and battle creatures",Tamer Rescue,tamer-rescue,"calm them, no fighting"
+486,"Brain, word and rhythm",Word Finder,Make words from letters,Letter Orchard,letter-orchard,swipe to form words
+487,"Brain, word and rhythm",Word Finder,Make words from letters,Word Search Meadow,word-search-meadow,find a hidden list
+488,"Brain, word and rhythm",Word Finder,Make words from letters,Five Letter Guess,five-letter-guess,colour clues
+489,"Brain, word and rhythm",Word Finder,Make words from letters,Word Ladder,word-ladder,change one letter
+490,"Brain, word and rhythm",Word Finder,Make words from letters,Crossword Mini,crossword-mini,small clue grids
+491,"Brain, word and rhythm",Typing,Type to act,Meteor Typing,meteor-typing,words fall
+492,"Brain, word and rhythm",Typing,Type to act,Typing Race,typing-race,beat rivals
+493,"Brain, word and rhythm",Typing,Type to act,Typing Chef,typing-chef,type each step
+494,"Brain, word and rhythm",Typing,Type to act,Ghost Typing,ghost-typing,words vanish
+495,"Brain, word and rhythm",Typing,Type to act,Code Keeper,code-keeper,type symbols exactly
+496,"Brain, word and rhythm",Memory,Remember and repeat,Pair Lodge,pair-lodge,match cards
+497,"Brain, word and rhythm",Memory,Remember and repeat,Simon Lights,simon-lights,repeat the sequence
+498,"Brain, word and rhythm",Memory,Remember and repeat,Moving Cups,moving-cups,follow the ball
+499,"Brain, word and rhythm",Memory,Remember and repeat,What Changed,what-changed,spot the difference from memory
+500,"Brain, word and rhythm",Memory,Remember and repeat,Path Memory,path-memory,walk an unseen route
+501,"Brain, word and rhythm",Quick Maths,Calculate under time,Sum Sprint,sum-sprint,true or false
+502,"Brain, word and rhythm",Quick Maths,Calculate under time,Make Twenty-Four,make-twenty-four,use four numbers
+503,"Brain, word and rhythm",Quick Maths,Calculate under time,Scale Balance,scale-balance,equal both sides
+504,"Brain, word and rhythm",Quick Maths,Calculate under time,Change Counter,change-counter,give right coins
+505,"Brain, word and rhythm",Quick Maths,Calculate under time,Number Ninja,number-ninja,slice correct answers
+506,"Brain, word and rhythm",Rhythm Lanes,Hit notes in time,Beat Lanes,beat-lanes,falling notes
+507,"Brain, word and rhythm",Rhythm Lanes,Hit notes in time,Beat Hopper,beat-hopper,tiles land on the beat
+508,"Brain, word and rhythm",Rhythm Lanes,Hit notes in time,Beat Boxer,beat-boxer,punch and dodge
+509,"Brain, word and rhythm",Rhythm Lanes,Hit notes in time,Drum Circle,drum-circle,copy patterns
+510,"Brain, word and rhythm",Rhythm Lanes,Hit notes in time,Beat Walker,beat-walker,move only on the beat
+511,"Brain, word and rhythm",Reaction Tests,React as fast as you can,Green Light,green-light,go on the signal
+512,"Brain, word and rhythm",Reaction Tests,React as fast as you can,Odd One Out,odd-one-out,find the different shape
+513,"Brain, word and rhythm",Reaction Tests,React as fast as you can,Colour Word,colour-word,name ink not word
+514,"Brain, word and rhythm",Reaction Tests,React as fast as you can,Stop the Clock,stop-the-clock,stop at ten seconds
+515,"Brain, word and rhythm",Reaction Tests,React as fast as you can,Direction Swipe,direction-swipe,opposite arrows
+516,"Brain, word and rhythm",Spot and Search,Look closely at a scene,Hidden Diorama,hidden-diorama,find listed items
+517,"Brain, word and rhythm",Spot and Search,Look closely at a scene,Two Dioramas,two-dioramas,find differences
+518,"Brain, word and rhythm",Spot and Search,Look closely at a scene,Shape Shadows,shape-shadows,match object to shadow
+519,"Brain, word and rhythm",Spot and Search,Look closely at a scene,Crowd Finder,crowd-finder,find one person
+520,"Brain, word and rhythm",Spot and Search,Look closely at a scene,Zoomed In,zoomed-in,guess the object
+521,"Brain, word and rhythm",Party Mix,Two players on one device,Tug of Taps,tug-of-taps,tap faster
+522,"Brain, word and rhythm",Party Mix,Two players on one device,Sumo Discs,sumo-discs,push off the ring
+523,"Brain, word and rhythm",Party Mix,Two players on one device,Split Racers,split-racers,one button each
+524,"Brain, word and rhythm",Party Mix,Two players on one device,Tank Tag,tank-tag,chase and swap
+525,"Brain, word and rhythm",Party Mix,Two players on one device,Quick Draw,quick-draw,fire on the signal
