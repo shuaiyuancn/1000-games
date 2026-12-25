@@ -32,4 +32,10 @@ export const CORES: Record<string, CoreMeta> = {
   'maze-muncher': { load: () => import('./maze-muncher'), controls: 'Swipe or use the arrow keys to turn.', backdrop: 'space', ready: ['lantern-maze'] },
   'helix-drop': { load: () => import('./helix-drop'), controls: 'Drag sideways or use the arrow keys to turn the tower.', backdrop: 'dusk', ready: ['spiral-fall'] },
   'claw-machine': { load: () => import('./claw-machine'), controls: 'Drag to steer the claw and let go to drop it. Or use the arrow keys and Space.', backdrop: 'room', ready: ['prize-claw'] },
+  'circuit-racer': { load: () => import('./circuit-racer'), controls: 'Hold left or right of the screen to steer, or use the arrow keys. The car drives itself.', backdrop: 'day', ready: ['harbour-circuit'] },
+  'boat-racer': { load: () => import('./boat-racer'), controls: 'Hold left or right to steer, or use the arrow keys. Pass between the buoys to add time.', backdrop: 'day', ready: ['lagoon-sprint'], scoreLabel: 'Gates' },
+  'hill-climber': { load: () => import('./hill-climber'), controls: 'Hold the right side for gas and the left side to brake, or use the arrow keys. In the air they tilt the car.', backdrop: 'meadow', ready: ['hill-hopper'], scoreLabel: 'Metres' },
+  'downhill-rider': { load: () => import('./downhill-rider'), controls: 'Drag or use the arrow keys to steer. Pass left of red flags and right of blue ones.', backdrop: 'day', ready: ['pine-slalom'], scoreLabel: 'Flags' },
+  'parking-pro': { load: () => import('./parking-pro'), controls: 'Arrow keys drive and steer. On a phone, hold the top half to go forward, the bottom to reverse, and the sides to steer.', backdrop: 'room', ready: ['tight-spot'] },
+  'air-racer': { load: () => import('./air-racer'), controls: 'Drag to fly, or use the arrow keys. Fly through every ring.', backdrop: 'day', ready: ['canyon-rings'] },
 };
