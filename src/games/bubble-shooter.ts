@@ -19,7 +19,7 @@ export default function create(ctx: Ctx): Game {
   for (const s of [-1, 1]) { const w = box(0.3, 1, 14.4, P.sand, 0.1); w.position.set(s * (W + 0.65), 0, 0); scene.add(w); }
   const line = box(W * 2 + 1, 0.05, 0.08, P.coral, 0.01); line.position.set(0, -0.44, SZ - 1.9); if (!spin) scene.add(line);
   const cells = new Map<string, Cell>(), key = (q: number, r: number) => q + ',' + r;
-  let topR = 0, theta = 0, shotsLeft = 30, misses = 0, over = false, tm = 0, useBot = false, aim = 0, cur = 0, nxt = 0, pushT = 9, fishLeft = 0, botT = 0.6, level = 1;
+  let topR = 0, theta = 0, shotsLeft = spin ? 60 : 30, misses = 0, over = false, tm = 0, useBot = false, aim = 0, cur = 0, nxt = 0, pushT = 9, fishLeft = 0, botT = 0.6, level = 1;
   const hub = spin ? box(0.5, 0.5, 0.5, P.sun, 0.1) : null; if (hub) { hub.position.set(0, 0, -1.5); scene.add(hub); }
   const local = (q: number, r: number): [number, number] => [D * (q + r / 2), D * RH * r];
   const world = (q: number, r: number): [number, number] => { const [x, z] = local(q, r); if (spin) { const c = Math.cos(theta), s = Math.sin(theta); return [x * c - z * s, -1.5 + x * s + z * c]; } return [x, TOP + 0.5 + (r - topR) * D * RH]; };
@@ -53,23 +53,23 @@ export default function create(ctx: Ctx): Game {
   const pushRow = () => { topR--; addRow(topR); ctx.sfx('whoosh'); };
   const finish = (won: boolean, note: string) => { if (over) return; over = true; ctx.sfx(won ? 'win' : 'lose'); fx.after(0.5, () => ctx.end({ won, note })); };
   const check = () => { const real = [...cells.values()].filter((c) => c.c >= 0);
-    if (spin) { if (!real.length) { ctx.addScore(200); level++; ctx.toast(`Cluster ${level}`); for (const c of [...cells.values()]) { scene.remove(c.o); cells.delete(key(c.q, c.r)); } setup(); cur = pick(); nxt = pick(); paintQ(); } else if (real.some((c) => Math.hypot(...local(c.q, c.r)) > 5.3)) finish(false, 'The cluster grew too big.'); return; }
+    if (spin) { if (!real.length) { ctx.addScore(200); level++; ctx.toast(`Cluster ${level}`); for (const c of [...cells.values()]) { scene.remove(c.o); cells.delete(key(c.q, c.r)); } setup(); cur = pick(); nxt = pick(); paintQ(); } else if (real.some((c) => Math.hypot(...local(c.q, c.r)) > 5.3)) finish(false, 'The cluster grew too big.'); else if (shotsLeft <= 0) finish(true, `Sixty shots used on ${level} ${level === 1 ? 'cluster' : 'clusters'}.`); return; }
     if (real.some((c) => world(c.q, c.r)[1] > SZ - 2.3)) return finish(false, 'The bubbles reached your line.');
     if (rescue && fishLeft <= 0) return finish(true, 'Every fish is free.');
     if (count && shotsLeft <= 0) return finish(true, 'All thirty shots used.');
     if (!real.length) { if (siege || count) { for (let r = 0; r < 4; r++) addRow(topR + r); ctx.addScore(100); } else { ctx.addScore(300); finish(true, 'You cleared the whole ceiling.'); } } };
-  const fire = () => { if (shot || over) return; const m = ball(0.47, ctx.colors[cur], 1); scene.add(m); shot = { x: 0, z: SZ, vx: Math.sin(aim) * 15, vz: -Math.cos(aim) * 15, m }; curM.visible = false; if (count) shotsLeft--; ctx.sfx('shoot'); };
+  const fire = () => { if (shot || over) return; const m = ball(0.47, ctx.colors[cur], 1); scene.add(m); shot = { x: 0, z: SZ, vx: Math.sin(aim) * 15, vz: -Math.cos(aim) * 15, m }; curM.visible = false; if (count || spin) shotsLeft--; ctx.sfx('shoot'); };
   const pt = new THREE.Vector3();
   return {
     update(dt) {
       fx.update(dt); tm += dt; const inp = ctx.input;
       if (spin && !over) theta += dt * 0.22;
       if (!useBot && !over) { const ax = inp.axisX(); if (ax) aim = clamp(aim + ax * dt * 1.4, -1.3, 1.3); if (inp.down && inp.ground(0, pt) && pt.z < SZ - 0.4) aim = clamp(Math.atan2(pt.x, SZ - pt.z), -1.3, 1.3); if (inp.justUp || inp.hit('Space')) fire(); }
-      if (siege && !over) { pushT -= dt; if (pushT <= 0) { pushT = Math.max(1.5, 9 - tm * 0.07); pushRow(); check(); } }
+      if (siege && !over) { pushT -= dt; if (pushT <= 0) { pushT = Math.max(0.6, 9 - tm * 0.07); pushRow(); check(); } }
       if (shot) { for (let k = 0; k < 3 && shot; k++) { shot.x += shot.vx * dt / 3; shot.z += shot.vz * dt / 3; if (Math.abs(shot.x) > W - 0.05) { shot.x = Math.sign(shot.x) * (W - 0.05); shot.vx = -shot.vx; ctx.sfx('blip'); } const st = stick(shot.x, shot.z); if (st || shot.z < TOP - 1) { scene.remove(shot.m); shot = null; curM.visible = true; if (st) land(st[0], st[1]); else { cur = nxt; nxt = pick(); paintQ(); check(); } } } if (shot) shot.m.position.set(shot.x, 0, shot.z); }
       for (const c of cells.values()) { const [x, z] = world(c.q, c.r); c.o.position.x = x; c.o.position.z = z; }
       const path: [number, number][] = []; if (!shot && !over) trace(aim, path); dots.forEach((d, i) => { const p = path[i + 1]; d.visible = !!p && !shot; if (p) d.position.set(p[0], 0, p[1]); });
-      ctx.info(count ? `Shots ${shotsLeft}` : rescue ? `Fish to free ${fishLeft}` : siege ? `Next row ${Math.ceil(pushT)} s` : spin ? `Cluster ${level}` : `Row drops in ${5 - (misses % 5)}`);
+      ctx.info(count ? `Shots ${shotsLeft}` : rescue ? `Fish to free ${fishLeft}` : siege ? `Next row ${Math.ceil(pushT)} s` : spin ? `Cluster ${level}  ·  Shots ${shotsLeft}` : `Row drops in ${5 - (misses % 5)}`);
       stage.setView({ target: [0, 0, 0.3], dir: [0, 1, 0.32], width: W * 2 + 1.8, height: 15.5 }); stage.shadowArea(10, 0, 0, 0);
     },
     bot(dt) {
