@@ -49,7 +49,7 @@ export default function create(ctx: Ctx): Game {
       const sp = rev ? 3.4 : 4.6; hx = clamp(hx + mvx * sp * dt, -R, R); hz = clamp(hz + mvz * sp * dt, -R, R); hero.position.set(hx, 0, hz); if (mvx || mvz) { hero.rotation.y = Math.atan2(-mvx, -mvz); hero.step(tm * 12); } hero.visible = inv <= 0 || Math.floor(tm * 16) % 2 === 0;
       // spawning
       if (rev) { energy = Math.min(10, energy + dt * (1.6 + tm / 40)); if (rbtn) for (const k of ['imp', 'dart', 'brute'] as const) rbtn.set(k, { disabled: energy < TYPES[k].cost }); }
-      else { spawnT -= dt; if (spawnT <= 0) { const d = Math.min(1, tm / 150); spawnT = Math.max(0.22, 1.1 - d * 0.85); const r = ctx.rand(); spawnMon(r < 0.12 + d * 0.1 ? 'brute' : r < 0.3 + d * 0.15 ? 'dart' : 'imp'); } }
+      else { spawnT -= dt; if (spawnT <= 0) { const d = Math.min(1, tm / 150); spawnT = Math.max(0.22, 1.1 - d * 0.85); const r = ctx.rand(); spawnMon(tm < 15 ? 'imp' : r < 0.12 + d * 0.1 ? 'brute' : r < 0.3 + d * 0.15 ? 'dart' : 'imp'); } }
       if (tinyA) { zone = Math.max(3, R - tm * 0.045); ring.scale.set(zone, zone, 1); if (Math.hypot(hx, hz) > zone) hurtHero(1); }
       // weapons
       const near = mons.reduce<Mon | null>((b, m) => (!b || Math.hypot(m.x - hx, m.z - hz) < Math.hypot(b.x - hx, b.z - hz) ? m : b), null);
