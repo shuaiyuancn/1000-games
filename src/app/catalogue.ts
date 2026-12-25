@@ -7,7 +7,7 @@ export const ALL = raw as Entry[];
 export const GAMES: Entry[] = ALL.filter((e) => CORES[e.coreId]?.ready.includes(e.slug));
 export const bySlug = new Map(GAMES.map((e) => [e.slug, e]));
 export const GENRES: string[] = [...new Set(GAMES.map((e) => e.genre))];
-export const meta = (e: Entry): CoreMeta => CORES[e.coreId];
+export const meta = (e: Entry): CoreMeta => ({ ...CORES[e.coreId], ...CORES[e.coreId].per?.[e.slug] });
 export const describe = (e: Entry): string => `${e.how}. ${e.change[0].toUpperCase()}${e.change.slice(1)}.`;
 export const poster = (e: Entry): string => `${import.meta.env.BASE_URL}posters/${e.slug}.jpg`;
 /** Same genre first, then the rest, never the game itself. */

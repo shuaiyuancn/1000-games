@@ -11,6 +11,8 @@ export interface CoreMeta {
   /** Golf-style scoring. */
   lowerBetter?: boolean;
   scoreLabel?: string;
+  /** Settings that differ for one version, keyed by slug. */
+  per?: Record<string, { controls?: string; backdrop?: Backdrop; lowerBetter?: boolean; scoreLabel?: string }>;
 }
 
 /** Core games, keyed by the catalogue's coreId. A game appears on the site only when its slug is listed in `ready`. */
@@ -38,4 +40,10 @@ export const CORES: Record<string, CoreMeta> = {
   'downhill-rider': { load: () => import('./downhill-rider'), controls: 'Drag or use the arrow keys to steer. Pass left of red flags and right of blue ones.', backdrop: 'day', ready: ['pine-slalom'], scoreLabel: 'Flags' },
   'parking-pro': { load: () => import('./parking-pro'), controls: 'Arrow keys drive and steer. On a phone, hold the top half to go forward, the bottom to reverse, and the sides to steer.', backdrop: 'room', ready: ['tight-spot'] },
   'air-racer': { load: () => import('./air-racer'), controls: 'Drag to fly, or use the arrow keys. Fly through every ring.', backdrop: 'day', ready: ['canyon-rings'] },
+  'lane-runner': { load: () => import('./lane-runner'), controls: 'Swipe or use the arrow keys: left and right change lane, up jumps, down slides.', backdrop: 'day', ready: ['rooftop-run', 'crowd-run', 'colour-run', 'backpack-run', 'mirror-run'], scoreLabel: 'Metres',
+    per: { 'crowd-run': { controls: 'Swipe or use the arrow keys to change lane. Pick the gates that grow your group before each wall.', scoreLabel: 'Group' }, 'colour-run': { controls: 'Swipe or use the arrow keys to change lane. Collect only orbs of your own colour.', scoreLabel: 'Orbs', backdrop: 'dusk' },
+      'backpack-run': { controls: 'Swipe or use the arrow keys to change lane. Collect planks to bridge the gaps.', backdrop: 'meadow', scoreLabel: 'Score' }, 'mirror-run': { controls: 'Tap, swipe or press an arrow key to move both runners in or out together.', backdrop: 'space', scoreLabel: 'Score' } } },
+  'side-runner': { load: () => import('./side-runner'), controls: 'Tap, click or press Space to jump.', backdrop: 'dusk', ready: ['dune-dash', 'gravity-dash', 'double-jump-forest', 'rope-dash', 'reverse-dash'], scoreLabel: 'Metres',
+    per: { 'dune-dash': { backdrop: 'day', controls: 'Tap, click or press Space to jump the cacti. Stay on the ground under birds.' }, 'gravity-dash': { controls: 'Tap, click or press Space to flip between the floor and the ceiling.', backdrop: 'space' }, 'double-jump-forest': { controls: 'Tap, click or press Space to jump. Tap again in the air for a second jump.', backdrop: 'meadow', scoreLabel: 'Score' },
+      'rope-dash': { controls: 'Tap or press Space to jump, then hold to grab the rope and let go to fly.', backdrop: 'day' }, 'reverse-dash': { controls: 'Tap, click or press Space to jump. The run turns round at every flag.', backdrop: 'meadow', scoreLabel: 'Score' } } },
 };

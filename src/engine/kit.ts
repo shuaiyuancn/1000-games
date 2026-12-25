@@ -92,3 +92,14 @@ export class Fx {
 /** Shuffles in place with the game's own random source. */
 export function shuffle<T>(a: T[], rand: () => number): T[] { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 export const pickOne = <T>(a: readonly T[], rand: () => number): T => a[Math.floor(rand() * a.length)];
+
+/** A small low-poly person, about 1.3 tall, facing -z. `step(t)` swings the legs and arms. */
+export function person(color: number, skin = 0xf2c9a0): THREE.Group & { step(t: number): void } {
+  const g = new THREE.Group() as THREE.Group & { step(t: number): void };
+  const body = box(0.5, 0.6, 0.34, color, 0.12); body.position.y = 0.72;
+  const head = ball(0.24, skin, 1); head.position.y = 1.22;
+  const limbs = [-1, 1].map((s) => { const leg = box(0.18, 0.44, 0.2, 0x2b2540, 0.06); leg.position.set(s * 0.13, 0.22, 0); const arm = box(0.13, 0.4, 0.15, skin, 0.05); arm.position.set(s * 0.33, 0.74, 0); g.add(leg, arm); return { leg, arm, s }; });
+  g.add(body, head);
+  g.step = (t) => { for (const l of limbs) { const a = Math.sin(t) * 0.8 * l.s; l.leg.position.z = Math.sin(a) * 0.22; l.leg.position.y = 0.22 + Math.max(0, Math.cos(t) * l.s) * 0.1; l.arm.position.z = -Math.sin(a) * 0.2; } };
+  return g;
+}

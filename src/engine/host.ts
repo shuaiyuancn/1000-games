@@ -162,8 +162,8 @@ export class Host {
         host.endAt = performance.now() + 650;
         host.result = r;
       },
-      save: (k, v) => { if (host.mode === 'play' && !host.bot) store.kvSet(`${m.ready[0]}:${k}`, v); },
-      load: (k, fb) => store.kvGet(`${m.ready[0]}:${k}`, fb),
+      save: (k, v) => { if (host.mode === 'play' && !host.bot) store.kvSet(`${entry.slug}:${k}`, v); },
+      load: (k, fb) => store.kvGet(`${entry.slug}:${k}`, fb),
     };
     return ctx;
   }
