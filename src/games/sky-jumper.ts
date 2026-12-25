@@ -15,9 +15,9 @@ export default async function create(ctx: Ctx): Promise<Game> {
   const back: THREE.Object3D[] = [];
   for (let i = 0; i < 7; i++) {
     const src = models['towering-cloud-2e00f1'];
-    const o = src ? fit(src.clone(true), 5 + ctx.rand() * 5) : ball(3, P.white);
+    const o = src ? fit(src.clone(true), 3 + ctx.rand() * 3.5) : ball(2, P.white);
     o.traverse((m) => { (m as THREE.Mesh).castShadow = false; });
-    o.position.set((ctx.rand() - 0.5) * 26, i * 9 - 6, -16 - ctx.rand() * 12); scene.add(o); back.push(o);
+    o.position.set((ctx.rand() - 0.5) * 30, i * 9 - 6, -20 - ctx.rand() * 14); scene.add(o); back.push(o);
   }
   // The jumper: a round chick made in code.
   const hero = new THREE.Group();

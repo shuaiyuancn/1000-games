@@ -69,7 +69,7 @@ export default function create(ctx: Ctx): Game {
     const pad = cyl(0.5, 0.5, 0.03, P.mint, 16); pad.position.set(cx(goal[0]), 0.016, cx(goal[1])); pad.castShadow = false; board.add(pad);
     const pole = cyl(0.04, 0.04, 1.3, P.ink, 5); pole.position.set(cx(goal[0]) + 0.3, 0.65, cx(goal[1]) - 0.3); board.add(pole);
     const flag = box(0.5, 0.32, 0.04, P.mint, 0.02); flag.position.set(cx(goal[0]) + 0.56, 1.12, cx(goal[1]) - 0.3); board.add(flag);
-    reset(); time = Math.min(time + Math.max(10, 28 - level * 2), 60); winT = 0;
+    reset(); time = Math.min(time + Math.max(6, 27 - level * 2.5), 60); winT = 0;
     stage.setView({ target: [0, 0, -0.4], dir: [0, 1, 0.55], width: size + 1.6, height: size + 3.4 });
     stage.shadowArea(size * 0.8, 0, 0, 0);
   };

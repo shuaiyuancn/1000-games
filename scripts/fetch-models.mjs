@@ -2,14 +2,28 @@
 // Mesh files are CC BY 4.0 (https://polyfork.dev/licensing); the credit line travels in src/data/credits.json.
 import { writeFile, mkdir } from 'node:fs/promises';
 const ids = [
-  'town-car-56eeb6', 'compact-hatchback-386417', 'yellow-cab-8df4a0', 'police-cruiser-a2d25e',
-  'kei-van-211ed5', 'boxy-delivery-van-a3ceae', 'ambulance-van-29919a', 'model-of-a-gt3-32b70d',
-  'young-pine-0d7695', 'street-lamp-29f365', 'traffic-cone-33e81e',
-  'small-asteroid-7fc86a', 'medium-asteroid-ba674f', 'escape-pod-49232b', 'comm-satellite-fdc2cd', 'survey-drone-7c71f9',
-  'windmill-3aad49', 'corner-flag-0b43b0', 'clipped-hedge-section-11a067',
-  'timber-crate-ba0739', 'autonomous-mobile-robot-0d4a64', 'pallet-racking-bay-bf8fc7',
-  'deployable-turret-5b8110', 'deck-cannon-17849e', 'rubber-duck-e41831', 'toy-rocket-e51241', 'cone-toy-tree-4a5365', 'lollipop-toy-tree-2cf8d2',
+  'ambulance-van-29919a',
+  'autonomous-mobile-robot-0d4a64',
+  'boxy-delivery-van-a3ceae',
+  'comm-satellite-fdc2cd',
+  'compact-hatchback-386417',
+  'deck-cannon-17849e',
+  'deployable-turret-5b8110',
+  'kei-van-211ed5',
+  'lollipop-toy-tree-2cf8d2',
+  'medium-asteroid-ba674f',
+  'model-of-a-gt3-32b70d',
+  'police-cruiser-a2d25e',
+  'rubber-duck-e41831',
+  'small-asteroid-7fc86a',
+  'street-lamp-29f365',
+  'survey-drone-7c71f9',
+  'timber-crate-ba0739',
   'towering-cloud-2e00f1',
+  'town-car-56eeb6',
+  'toy-rocket-e51241',
+  'yellow-cab-8df4a0',
+  'young-pine-0d7695',
 ];
 await mkdir('public/models', { recursive: true });
 const credits = [];

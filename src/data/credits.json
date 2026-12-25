@@ -120,18 +120,6 @@
   "credit": "Street Lamp by Polyfork (https://polyfork.dev/asset/street-lamp-29f365), CC BY 4.0"
  },
  {
-  "id": "traffic-cone-33e81e",
-  "title": "Traffic Cone",
-  "page": "https://polyfork.dev/asset/traffic-cone-33e81e",
-  "size": {
-   "x": 0.56,
-   "y": 0.7,
-   "z": 0.56
-  },
-  "triangles": 200,
-  "credit": "Traffic Cone by Polyfork (https://polyfork.dev/asset/traffic-cone-33e81e), CC BY 4.0"
- },
- {
   "id": "small-asteroid-7fc86a",
   "title": "Small Asteroid",
   "page": "https://polyfork.dev/asset/small-asteroid-7fc86a",
@@ -154,18 +142,6 @@
   },
   "triangles": 536,
   "credit": "Medium Asteroid by Polyfork (https://polyfork.dev/asset/medium-asteroid-ba674f), CC BY 4.0"
- },
- {
-  "id": "escape-pod-49232b",
-  "title": "Escape Pod",
-  "page": "https://polyfork.dev/asset/escape-pod-49232b",
-  "size": {
-   "x": 1.66,
-   "y": 1.93,
-   "z": 1.57
-  },
-  "triangles": 630,
-  "credit": "Escape Pod by Polyfork (https://polyfork.dev/asset/escape-pod-49232b), CC BY 4.0"
  },
  {
   "id": "comm-satellite-fdc2cd",
@@ -192,42 +168,6 @@
   "credit": "Survey Drone by Polyfork (https://polyfork.dev/asset/survey-drone-7c71f9), CC BY 4.0"
  },
  {
-  "id": "windmill-3aad49",
-  "title": "Windmill",
-  "page": "https://polyfork.dev/asset/windmill-3aad49",
-  "size": {
-   "x": 5.65,
-   "y": 9.6,
-   "z": 4.18
-  },
-  "triangles": 1842,
-  "credit": "Windmill by Polyfork (https://polyfork.dev/asset/windmill-3aad49), CC BY 4.0"
- },
- {
-  "id": "corner-flag-0b43b0",
-  "title": "Corner Flag",
-  "page": "https://polyfork.dev/asset/corner-flag-0b43b0",
-  "size": {
-   "x": 0.75,
-   "y": 1.5,
-   "z": 0.28
-  },
-  "triangles": 532,
-  "credit": "Corner Flag by Polyfork (https://polyfork.dev/asset/corner-flag-0b43b0), CC BY 4.0"
- },
- {
-  "id": "clipped-hedge-section-11a067",
-  "title": "Clipped Hedge Section",
-  "page": "https://polyfork.dev/asset/clipped-hedge-section-11a067",
-  "size": {
-   "x": 2,
-   "y": 0.9,
-   "z": 0.48
-  },
-  "triangles": 540,
-  "credit": "Clipped Hedge Section by Polyfork (https://polyfork.dev/asset/clipped-hedge-section-11a067), CC BY 4.0"
- },
- {
   "id": "timber-crate-ba0739",
   "title": "Timber Crate",
   "page": "https://polyfork.dev/asset/timber-crate-ba0739",
@@ -250,18 +190,6 @@
   },
   "triangles": 1870,
   "credit": "Autonomous Mobile Robot by Polyfork (https://polyfork.dev/asset/autonomous-mobile-robot-0d4a64), CC BY 4.0"
- },
- {
-  "id": "pallet-racking-bay-bf8fc7",
-  "title": "Pallet Racking Bay",
-  "page": "https://polyfork.dev/asset/pallet-racking-bay-bf8fc7",
-  "size": {
-   "x": 2.95,
-   "y": 2.2,
-   "z": 1.14
-  },
-  "triangles": 712,
-  "credit": "Pallet Racking Bay by Polyfork (https://polyfork.dev/asset/pallet-racking-bay-bf8fc7), CC BY 4.0"
  },
  {
   "id": "deployable-turret-5b8110",
@@ -310,18 +238,6 @@
   },
   "triangles": 618,
   "credit": "Toy Rocket by Polyfork (https://polyfork.dev/asset/toy-rocket-e51241), CC BY 4.0"
- },
- {
-  "id": "cone-toy-tree-4a5365",
-  "title": "Cone Toy Tree",
-  "page": "https://polyfork.dev/asset/cone-toy-tree-4a5365",
-  "size": {
-   "x": 1.79,
-   "y": 4.5,
-   "z": 1.88
-  },
-  "triangles": 430,
-  "credit": "Cone Toy Tree by Polyfork (https://polyfork.dev/asset/cone-toy-tree-4a5365), CC BY 4.0"
  },
  {
   "id": "lollipop-toy-tree-2cf8d2",
