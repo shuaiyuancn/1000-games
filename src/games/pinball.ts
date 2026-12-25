@@ -54,7 +54,7 @@ export default function create(ctx: Ctx): Game {
       const N = 5, h = dt / N; for (let k = 0; k < N; k++) for (const b of balls) { b.vy -= (peg ? 9 : 10.5) * h; b.x += b.vx * h; b.y += b.vy * h; for (const s of segs) collideSeg(b, s[0], s[1], s[2], s[3], 0.08, 0.45);
           if (!peg) for (const f of flips) { const ex = f.s * 1.85 - f.s * Math.cos(f.a) * FL, ey = 1.55 + Math.sin(f.a) * FL, pex = f.s * 1.85 - f.s * Math.cos(f.pa) * FL, pey = 1.55 + Math.sin(f.pa) * FL; collideSeg(b, f.s * 1.85, 1.55, ex, ey, 0.14, 0.3, (ex - pex) / dt, (ey - pey) / dt, f.on && f.a < 0.5 ? 5 : 0); }
           for (const q of bms.slice()) { const dx = b.x - q.x, dy = b.y - q.y, d = Math.hypot(dx, dy); if (d < R + q.r && d > 0) { const nx = dx / d, ny = dy / d, vn = b.vx * nx + b.vy * ny; b.x = q.x + nx * (R + q.r); b.y = q.y + ny * (R + q.r); if (vn < 0) { const e = q.kind === 'peg' || q.kind === 'gold' ? 0.5 : 0.6; b.vx -= (1 + e) * vn * nx; b.vy -= (1 + e) * vn * ny; if (q.kind === 'bump') { b.vx += nx * 5; b.vy += ny * 5; } if (peg) b.vx += (ctx.rand() - 0.5) * 0.5; hitB(q, b, -vn); } } }
-          const sp = Math.hypot(b.vx, b.vy); if (sp > 19) { b.vx *= 19 / sp; b.vy *= 19 / sp; } }
+          const sp = Math.hypot(b.vx, b.vy); if (sp > 19) { b.vx *= 19 / sp; b.vy *= 19 / sp; } if (sp < 0.25 && !peg) { b.vx += (ctx.rand() - 0.5) * 1.5; b.vy += 0.8; } }
       for (const q of bms) if (q.t > 0) { q.t -= dt; q.m.scale.setScalar(1 + q.t * 2); }
       for (const b of balls.slice()) { P3(b.m, b.x, b.y, 0.25); if (b.y < (peg ? 0.35 : -0.4)) { T.remove(b.m); balls.splice(balls.indexOf(b), 1);
           if (peg) { const i = clamp(Math.floor((b.x + TW) / SW), 0, SLOTS.length - 1); ctx.addScore(SLOTS[i]); ctx.sfx(SLOTS[i] >= 60 ? 'win' : 'coin'); ctx.toast(`+${SLOTS[i]}`); canDrop = true; if (left <= 0) { over = true; fx.after(0.5, () => ctx.end({ won: ctx.score >= 450, note: `Ten balls scored ${ctx.score}.` })); } }
@@ -62,6 +62,6 @@ export default function create(ctx: Ctx): Game {
       ctx.info(peg ? `Balls ${left}` : siege ? `Castle ${castle}  ·  Creatures stopped ${Math.max(0, foeN - bms.filter((b) => b.kind === 'foe').length - (5 - castle))}` : quest ? `Balls ${left}  ·  Next target ${qn}  ·  Quests ${quests}` : `Balls ${left}`);
     },
     bot(dt) { useBot = true; void dt; if (peg) { if (canDrop && left > 0) { aimX = (ctx.rand() - 0.5) * (ctx.attract ? 1 : 3.4); newBall(aimX, TH - 0.5, (ctx.rand() - 0.5) * 0.4, 0); canDrop = false; left--; } return; }
-      const miss = ctx.attract ? 0 : 0.12 + tm * (siege ? 0.001 : 0.004); for (const f of flips) { const near = balls.find((b) => b.y < 2.35 && b.y > 0.9 && b.vy < 1 && (f.s < 0 ? b.x < 0.15 && b.x > -2.2 : b.x > -0.15 && b.x < 2.2)); if (near && !f.on) botMiss = ctx.rand() < miss; f.on = !!near && !botMiss && (near.y < 1.95 || Math.abs(near.x) < 1); } },
+      const miss = ctx.attract ? 0 : 0.12 + tm * (siege ? 0.001 : 0.008); for (const f of flips) { const near = balls.find((b) => b.y < 2.35 && b.y > 0.9 && b.vy < 1 && (f.s < 0 ? b.x < 0.15 && b.x > -2.2 : b.x > -0.15 && b.x < 2.2)); if (near && !f.on) botMiss = ctx.rand() < miss; f.on = !!near && !botMiss && (near.y < 1.95 || Math.abs(near.x) < 1); } },
   };
 }
