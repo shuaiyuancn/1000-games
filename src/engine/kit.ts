@@ -103,3 +103,9 @@ export function person(color: number, skin = 0xf2c9a0): THREE.Group & { step(t: 
   g.step = (t) => { for (const l of limbs) { const a = Math.sin(t) * 0.8 * l.s; l.leg.position.z = Math.sin(a) * 0.22; l.leg.position.y = 0.22 + Math.max(0, Math.cos(t) * l.s) * 0.1; l.arm.position.z = -Math.sin(a) * 0.2; } };
   return g;
 }
+
+const bannerCache = new Map<string, { t: THREE.CanvasTexture; ratio: number }>();
+function bannerTex(text: string, color: string) { const key = text + '|' + color; let e = bannerCache.get(key); if (!e) { const c = document.createElement('canvas'), g = c.getContext('2d')!, font = '700 44px "Fredoka Variable", "Fredoka", system-ui, sans-serif'; g.font = font; c.width = Math.max(16, Math.ceil(g.measureText(text).width) + 12); c.height = 64; const g2 = c.getContext('2d')!; g2.font = font; g2.fillStyle = color; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillText(text, c.width / 2, 34); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.userData.shared = true; e = { t, ratio: c.width / c.height }; bannerCache.set(key, e); } return e; }
+/** A line of text of any length, lying on the ground. `h` is the height of the line in world units. */
+export function banner(text: string, h = 0.5, color = '#ffffff'): THREE.Mesh { const e = bannerTex(text, color), m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: e.t, transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.scale.set(h * e.ratio, h, 1); m.userData.text = text + color; m.userData.h = h; return m; }
+export function setBanner(m: THREE.Mesh, text: string, color = '#ffffff'): void { if (m.userData.text === text + color) return; const e = bannerTex(text, color); (m.material as THREE.MeshBasicMaterial).map = e.t; (m.material as THREE.MeshBasicMaterial).needsUpdate = true; m.scale.set(m.userData.h * e.ratio, m.userData.h, 1); m.userData.text = text + color; }
