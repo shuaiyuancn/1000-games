@@ -1,0 +1,266 @@
+[
+ {
+  "id": "town-car-56eeb6",
+  "title": "Town Car",
+  "page": "https://polyfork.dev/asset/town-car-56eeb6",
+  "size": {
+   "x": 1.98,
+   "y": 1.5,
+   "z": 5
+  },
+  "triangles": 1770,
+  "credit": "Town Car by Polyfork (https://polyfork.dev/asset/town-car-56eeb6), CC BY 4.0"
+ },
+ {
+  "id": "compact-hatchback-386417",
+  "title": "Compact Hatchback",
+  "page": "https://polyfork.dev/asset/compact-hatchback-386417",
+  "size": {
+   "x": 1.97,
+   "y": 1.6,
+   "z": 4
+  },
+  "triangles": 1876,
+  "credit": "Compact Hatchback by Polyfork (https://polyfork.dev/asset/compact-hatchback-386417), CC BY 4.0"
+ },
+ {
+  "id": "yellow-cab-8df4a0",
+  "title": "Yellow Cab",
+  "page": "https://polyfork.dev/asset/yellow-cab-8df4a0",
+  "size": {
+   "x": 1.91,
+   "y": 1.66,
+   "z": 4.62
+  },
+  "triangles": 1926,
+  "credit": "Yellow Cab by Polyfork (https://polyfork.dev/asset/yellow-cab-8df4a0), CC BY 4.0"
+ },
+ {
+  "id": "police-cruiser-a2d25e",
+  "title": "Police Cruiser",
+  "page": "https://polyfork.dev/asset/police-cruiser-a2d25e",
+  "size": {
+   "x": 1.95,
+   "y": 1.69,
+   "z": 4.81
+  },
+  "triangles": 2130,
+  "credit": "Police Cruiser by Polyfork (https://polyfork.dev/asset/police-cruiser-a2d25e), CC BY 4.0"
+ },
+ {
+  "id": "kei-van-211ed5",
+  "title": "Kei Van",
+  "page": "https://polyfork.dev/asset/kei-van-211ed5",
+  "size": {
+   "x": 1.76,
+   "y": 1.87,
+   "z": 3.23
+  },
+  "triangles": 2070,
+  "credit": "Kei Van by Polyfork (https://polyfork.dev/asset/kei-van-211ed5), CC BY 4.0"
+ },
+ {
+  "id": "boxy-delivery-van-a3ceae",
+  "title": "Boxy Delivery Van",
+  "page": "https://polyfork.dev/asset/boxy-delivery-van-a3ceae",
+  "size": {
+   "x": 2.04,
+   "y": 2.9,
+   "z": 6
+  },
+  "triangles": 1116,
+  "credit": "Boxy Delivery Van by Polyfork (https://polyfork.dev/asset/boxy-delivery-van-a3ceae), CC BY 4.0"
+ },
+ {
+  "id": "ambulance-van-29919a",
+  "title": "Ambulance Van",
+  "page": "https://polyfork.dev/asset/ambulance-van-29919a",
+  "size": {
+   "x": 2.25,
+   "y": 2.72,
+   "z": 6
+  },
+  "triangles": 1656,
+  "credit": "Ambulance Van by Polyfork (https://polyfork.dev/asset/ambulance-van-29919a), CC BY 4.0"
+ },
+ {
+  "id": "model-of-a-gt3-32b70d",
+  "title": "GT3 Gymkhana Car",
+  "page": "https://polyfork.dev/asset/model-of-a-gt3-32b70d",
+  "size": {
+   "x": 2.2,
+   "y": 1.44,
+   "z": 4.71
+  },
+  "triangles": 2802,
+  "credit": "GT3 Gymkhana Car by Polyfork (https://polyfork.dev/asset/model-of-a-gt3-32b70d), CC BY 4.0"
+ },
+ {
+  "id": "young-pine-0d7695",
+  "title": "Young Pine",
+  "page": "https://polyfork.dev/asset/young-pine-0d7695",
+  "size": {
+   "x": 1.84,
+   "y": 3,
+   "z": 1.87
+  },
+  "triangles": 270,
+  "credit": "Young Pine by Polyfork (https://polyfork.dev/asset/young-pine-0d7695), CC BY 4.0"
+ },
+ {
+  "id": "street-lamp-29f365",
+  "title": "Street Lamp",
+  "page": "https://polyfork.dev/asset/street-lamp-29f365",
+  "size": {
+   "x": 0.85,
+   "y": 5,
+   "z": 1.99
+  },
+  "triangles": 378,
+  "credit": "Street Lamp by Polyfork (https://polyfork.dev/asset/street-lamp-29f365), CC BY 4.0"
+ },
+ {
+  "id": "small-asteroid-7fc86a",
+  "title": "Small Asteroid",
+  "page": "https://polyfork.dev/asset/small-asteroid-7fc86a",
+  "size": {
+   "x": 2.2,
+   "y": 2.02,
+   "z": 1.95
+  },
+  "triangles": 530,
+  "credit": "Small Asteroid by Polyfork (https://polyfork.dev/asset/small-asteroid-7fc86a), CC BY 4.0"
+ },
+ {
+  "id": "medium-asteroid-ba674f",
+  "title": "Medium Asteroid",
+  "page": "https://polyfork.dev/asset/medium-asteroid-ba674f",
+  "size": {
+   "x": 4.83,
+   "y": 4.55,
+   "z": 5
+  },
+  "triangles": 536,
+  "credit": "Medium Asteroid by Polyfork (https://polyfork.dev/asset/medium-asteroid-ba674f), CC BY 4.0"
+ },
+ {
+  "id": "comm-satellite-fdc2cd",
+  "title": "Comm Satellite",
+  "page": "https://polyfork.dev/asset/comm-satellite-fdc2cd",
+  "size": {
+   "x": 3.05,
+   "y": 1.05,
+   "z": 1.43
+  },
+  "triangles": 702,
+  "credit": "Comm Satellite by Polyfork (https://polyfork.dev/asset/comm-satellite-fdc2cd), CC BY 4.0"
+ },
+ {
+  "id": "survey-drone-7c71f9",
+  "title": "Survey Drone",
+  "page": "https://polyfork.dev/asset/survey-drone-7c71f9",
+  "size": {
+   "x": 1.1,
+   "y": 0.45,
+   "z": 1.1
+  },
+  "triangles": 1242,
+  "credit": "Survey Drone by Polyfork (https://polyfork.dev/asset/survey-drone-7c71f9), CC BY 4.0"
+ },
+ {
+  "id": "timber-crate-ba0739",
+  "title": "Timber Crate",
+  "page": "https://polyfork.dev/asset/timber-crate-ba0739",
+  "size": {
+   "x": 0.79,
+   "y": 0.66,
+   "z": 0.79
+  },
+  "triangles": 588,
+  "credit": "Timber Crate by Polyfork (https://polyfork.dev/asset/timber-crate-ba0739), CC BY 4.0"
+ },
+ {
+  "id": "autonomous-mobile-robot-0d4a64",
+  "title": "Autonomous Mobile Robot",
+  "page": "https://polyfork.dev/asset/autonomous-mobile-robot-0d4a64",
+  "size": {
+   "x": 0.8,
+   "y": 0.36,
+   "z": 0.8
+  },
+  "triangles": 1870,
+  "credit": "Autonomous Mobile Robot by Polyfork (https://polyfork.dev/asset/autonomous-mobile-robot-0d4a64), CC BY 4.0"
+ },
+ {
+  "id": "deployable-turret-5b8110",
+  "title": "Deployable Turret",
+  "page": "https://polyfork.dev/asset/deployable-turret-5b8110",
+  "size": {
+   "x": 0.79,
+   "y": 0.84,
+   "z": 0.99
+  },
+  "triangles": 836,
+  "credit": "Deployable Turret by Polyfork (https://polyfork.dev/asset/deployable-turret-5b8110), CC BY 4.0"
+ },
+ {
+  "id": "deck-cannon-17849e",
+  "title": "Deck Cannon",
+  "page": "https://polyfork.dev/asset/deck-cannon-17849e",
+  "size": {
+   "x": 0.85,
+   "y": 0.66,
+   "z": 1.8
+  },
+  "triangles": 692,
+  "credit": "Deck Cannon by Polyfork (https://polyfork.dev/asset/deck-cannon-17849e), CC BY 4.0"
+ },
+ {
+  "id": "rubber-duck-e41831",
+  "title": "Rubber Duck",
+  "page": "https://polyfork.dev/asset/rubber-duck-e41831",
+  "size": {
+   "x": 0.09,
+   "y": 0.1,
+   "z": 0.1
+  },
+  "triangles": 600,
+  "credit": "Rubber Duck by Polyfork (https://polyfork.dev/asset/rubber-duck-e41831), CC BY 4.0"
+ },
+ {
+  "id": "toy-rocket-e51241",
+  "title": "Toy Rocket",
+  "page": "https://polyfork.dev/asset/toy-rocket-e51241",
+  "size": {
+   "x": 0.35,
+   "y": 0.55,
+   "z": 0.31
+  },
+  "triangles": 618,
+  "credit": "Toy Rocket by Polyfork (https://polyfork.dev/asset/toy-rocket-e51241), CC BY 4.0"
+ },
+ {
+  "id": "lollipop-toy-tree-2cf8d2",
+  "title": "Lollipop Toy Tree",
+  "page": "https://polyfork.dev/asset/lollipop-toy-tree-2cf8d2",
+  "size": {
+   "x": 2.15,
+   "y": 4.05,
+   "z": 2.16
+  },
+  "triangles": 478,
+  "credit": "Lollipop Toy Tree by Polyfork (https://polyfork.dev/asset/lollipop-toy-tree-2cf8d2), CC BY 4.0"
+ },
+ {
+  "id": "towering-cloud-2e00f1",
+  "title": "Low-poly cloud",
+  "page": "https://polyfork.dev/asset/towering-cloud-2e00f1",
+  "size": {
+   "x": 12.89,
+   "y": 12.27,
+   "z": 11.93
+  },
+  "triangles": 500,
+  "credit": "Low-poly cloud by Polyfork (https://polyfork.dev/asset/towering-cloud-2e00f1), CC BY 4.0"
+ }
+]

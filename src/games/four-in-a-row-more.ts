@@ -1,0 +1,77 @@
+import * as THREE from 'three';
+import type { Ctx, Game } from '../engine/game';
+import { ball, box, cyl, slab } from '../engine/stage';
+import { P } from '../engine/palette';
+import { Fx } from '../engine/kit';
+
+// Four in a Row, four more ways. You are red, the computer is yellow.
+//  pop-out-four   drop a piece, or pop one of your own out of the bottom row
+//  five-on-stone  place stones anywhere on an 11 by 11 board: five in a line wins
+//  twist-five     place a marble, then twist one quarter of the board: five in a line wins
+//  three-deep     four in a line in a 4 by 4 by 4 cube of pegs
+export default function create(ctx: Ctx): Game { return ctx.variant === 'pop-out-four' ? popOut(ctx) : ctx.variant === 'five-on-stone' ? stones(ctx) : ctx.variant === 'twist-five' ? twist(ctx) : cube(ctx); }
+const COL = [0, P.coral, P.sun];
+const done = (ctx: Ctx, who: number, left: number) => { ctx.sfx(who === 1 ? 'win' : 'lose'); if (who === 1) ctx.setScore(100 + left * 2); else if (who === 0) ctx.setScore(50); ctx.end({ won: who === 1 ? true : who === 0 ? undefined : false, note: who === 1 ? 'You made the line.' : who === 0 ? 'A draw: the board is full.' : 'The computer made the line.' }); };
+/** Windows of length n on a w by h grid: does p own one, and a rough strength count. */
+const gridLines = (w: number, h: number, n: number) => { const out: number[][] = []; for (let r = 0; r < h; r++) for (let c = 0; c < w; c++) for (const [dc, dr] of [[1, 0], [0, 1], [1, 1], [1, -1]]) { const ec = c + dc * (n - 1), er = r + dr * (n - 1); if (ec < 0 || ec >= w || er < 0 || er >= h) continue; out.push(Array.from({ length: n }, (_, k) => c + dc * k + (r + dr * k) * w)); } return out; };
+const wins = (b: ArrayLike<number>, lines: number[][], p: number) => lines.some((l) => l.every((i) => b[i] === p));
+const strength = (b: ArrayLike<number>, lines: number[][], p: number) => { let s = 0; for (const l of lines) { let mine = 0, theirs = 0; for (const i of l) { if (b[i] === p) mine++; else if (b[i]) theirs++; } if (!theirs && mine) s += 4 ** mine; else if (!mine && theirs) s -= 4 ** theirs * 1.1; } return s; };
+
+function popOut(ctx: Ctx): Game {
+  const { scene } = ctx, fx = new Fx(scene), W = 7, H = 6, S = 1.15, lines = gridLines(W, H, 4); scene.add(slab(60, 60, 0x2a2d4a, -0.2)); const back = box(W * S + 0.4, H * S + 0.4, 0.3, 0x3d5fa8, 0.1); back.position.set(0, H * S / 2, -0.35); scene.add(back); for (let i = 0; i < W * H; i++) { const hole = cyl(0.46, 0.46, 0.05, 0x24386a, 16); hole.rotation.x = Math.PI / 2; hole.position.set(((i % W) - 3) * S, (Math.floor(i / W) + 0.5) * S, -0.19); hole.castShadow = false; scene.add(hole); }
+  let b = new Uint8Array(W * H), turn = 1, over = false, useBot = false, wait = 0, popMode = false, botT = 0.6; const g = new THREE.Group(); scene.add(g);
+  const draw = () => { g.clear(); for (let i = 0; i < W * H; i++) if (b[i]) { const d = cyl(0.46, 0.46, 0.22, COL[b[i]], 18); d.rotation.x = Math.PI / 2; d.position.set(((i % W) - 3) * S, (Math.floor(i / W) + 0.5) * S, -0.08); g.add(d); } };
+  const height = (q: Uint8Array, c: number) => { let h = 0; while (h < H && q[c + h * W]) h++; return h; }, apply = (q: Uint8Array, m: number, p: number) => { const n = q.slice(), c = m % W; if (m < W) n[c + height(q, c) * W] = p; else { for (let h = 0; h < H - 1; h++) n[c + h * W] = n[c + (h + 1) * W]; n[c + (H - 1) * W] = 0; } return n; }, legal = (q: Uint8Array, p: number) => { const out: number[] = []; for (let c = 0; c < W; c++) { if (height(q, c) < H) out.push(c); if (q[c] === p) out.push(W + c); } return out; };
+  const think = (p: number, sloppy: number) => { const ms = legal(b, p); let best = ms[0], bs = -1e9; for (const m of ms) { const n = apply(b, m, p); let s = strength(n, lines, p) + ctx.rand() * sloppy - Math.abs((m % W) - 3); if (wins(n, lines, 3 - p) && m >= W) s = -5000; else if (wins(n, lines, p)) s = 9000; else if (legal(n, 3 - p).some((r) => { const k = apply(n, r, 3 - p); return wins(k, lines, 3 - p) && !wins(k, lines, p); })) s -= 3000; else if (legal(n, 3 - p).some((r) => { const k = apply(n, r, 3 - p); return legal(k, 3 - p).filter((r2) => wins(apply(k, r2, 3 - p), lines, 3 - p)).length >= 2; })) s -= 1500; if (s > bs) { bs = s; best = m; } } return best; };
+  const play = (m: number) => { if (over || !legal(b, turn).includes(m)) { ctx.sfx('thud', 0.6); return; } b = apply(b, m, turn); ctx.sfx(m < W ? 'thud' : 'pop'); draw(); const me = wins(b, lines, turn), other = wins(b, lines, 3 - turn); if (me || other) { over = true; done(ctx, me ? turn : 3 - turn, b.filter((v) => !v).length); return; } if (!legal(b, 3 - turn).length) { over = true; done(ctx, 0, 0); return; } turn = 3 - turn; wait = 0.55; popMode = false; };
+  const btn = ctx.buttons([{ id: 'pop', label: 'Pop mode' }], () => { popMode = !popMode; ctx.sfx('blip'); });
+  return {
+    update(dt) { fx.update(dt); ctx.stage.setView({ target: [0, H * S / 2, 0], dir: [0, 0.12, 1], width: W * S + 1.4, height: H * S + 5 }); ctx.stage.shadowArea(8, 0, 3, 0); ctx.info(over ? '' : turn === 1 ? (popMode ? 'Tap a column to pop your bottom piece' : 'Your turn') : 'Computer is thinking'); btn.set('pop', { label: popMode ? 'Pop mode on' : 'Pop mode', active: popMode, disabled: turn !== 1 || !legal(b, 1).some((m) => m >= W) }); if (over) return;
+      if (turn === 2) { wait -= dt; if (wait <= 0) play(think(2, 14)); return; } if (!useBot && ctx.input.justDown) { const p = ctx.input.wall(0); if (p) { const c = Math.round(p.x / S) + 3; if (c >= 0 && c < W) play(popMode ? W + c : c); } } },
+    bot(dt) { useBot = true; if (over || turn !== 1) return; botT -= dt; if (botT > 0) return; botT = 0.4; play(think(1, ctx.attract ? 2 : 10)); },
+  };
+}
+
+function stones(ctx: Ctx): Game {
+  const { scene } = ctx, fx = new Fx(scene), N = 11, S = 0.74, lines = gridLines(N, N, 5); scene.add(slab(60, 60, 0x2a2d4a, -0.2)); const board = box(N * S + 0.4, 0.2, N * S + 0.4, 0xd9b97a, 0.06); board.position.y = -0.1; scene.add(board); for (let k = 0; k < N; k++) for (const v of [0, 1]) { const l = box(v ? 0.03 : (N - 1) * S, 0.01, v ? (N - 1) * S : 0.03, 0x6b5330, 0); l.position.set(v ? (k - 5) * S : 0, 0.01, v ? 0 : (k - 5) * S); l.castShadow = false; scene.add(l); }
+  const b = new Uint8Array(N * N); let turn = 1, over = false, useBot = false, wait = 0, botT = 0.6, count = 0; const cellLines: number[][] = Array.from({ length: N * N }, () => []); lines.forEach((l, k) => l.forEach((i) => cellLines[i].push(k)));
+  const put = (i: number) => { if (over || b[i]) return; b[i] = turn; count++; const m = ball(0.32, turn === 1 ? P.coral : P.sun, 1); m.scale.y = 0.5; m.position.set(((i % N) - 5) * S, 0.14, (Math.floor(i / N) - 5) * S); scene.add(m); ctx.sfx('tap', turn === 1 ? 1.1 : 0.9); if (cellLines[i].some((k) => lines[k].every((j) => b[j] === turn))) { over = true; fx.burst(m.position.x, 0.5, m.position.z, P.sun, 16); done(ctx, turn, N * N - count); return; } if (count >= N * N) { over = true; done(ctx, 0, 0); return; } turn = 3 - turn; wait = 0.45; };
+  const think = (p: number, sloppy: number) => { let best = 60, bs = -1; for (let i = 0; i < N * N; i++) { if (b[i]) continue; let s = ctx.rand() * sloppy + (5 - Math.max(Math.abs((i % N) - 5), Math.abs(Math.floor(i / N) - 5))) * 0.3; for (const k of cellLines[i]) { let mine = 0, theirs = 0; for (const j of lines[k]) { if (b[j] === p) mine++; else if (b[j]) theirs++; } if (!theirs) s += [1, 6, 40, 320, 9000][mine]; else if (!mine) s += [0, 4, 30, 260, 3000][theirs]; } if (s > bs) { bs = s; best = i; } } return best; };
+  return {
+    update(dt) { fx.update(dt); ctx.stage.setView({ target: [0, 0, 0.2], dir: [0, 1, 0.42], width: N * S + 1, height: N * S + 5.4 }); ctx.stage.shadowArea(7); ctx.info(over ? '' : turn === 1 ? 'Your turn: five in a line wins' : 'Computer is thinking'); if (over) return; if (turn === 2) { wait -= dt; if (wait <= 0) put(think(2, 5)); return; }
+      if (!useBot && ctx.input.justDown) { const p = ctx.input.ground(0.1); if (p) { const c = Math.round(p.x / S) + 5, r = Math.round(p.z / S) + 5; if (c >= 0 && r >= 0 && c < N && r < N) put(c + r * N); } } },
+    bot(dt) { useBot = true; if (over || turn !== 1) return; botT -= dt; if (botT > 0) return; botT = 0.25; put(think(1, ctx.attract ? 0.5 : 3)); },
+  };
+}
+
+function twist(ctx: Ctx): Game {
+  const { scene } = ctx, fx = new Fx(scene), N = 6, S = 1.2, lines = gridLines(N, N, 5); scene.add(slab(60, 60, 0x2a2d4a, -0.2)); const quads = [0, 1, 2, 3].map((k) => { const g = new THREE.Group(), base = box(3 * S - 0.1, 0.3, 3 * S - 0.1, k % 3 ? 0x8a5a44 : 0x9a6a50, 0.12); base.position.y = -0.15; g.add(base); for (let i = 0; i < 9; i++) { const d = cyl(0.36, 0.36, 0.04, 0x5e3b2c, 14); d.position.set(((i % 3) - 1) * S, 0.02, (Math.floor(i / 3) - 1) * S); d.castShadow = false; g.add(d); } g.position.set((k % 2 ? 1.5 : -1.5) * S, 0, (k > 1 ? 1.5 : -1.5) * S); scene.add(g); return g; });
+  let b = new Uint8Array(36), turn = 1, phase = 0, over = false, useBot = false, wait = 0, botT = 0.6, spin = 0, spinQ = -1, spinDir = 1, count = 0; const marbles = new THREE.Group(); scene.add(marbles);
+  const draw = () => { marbles.clear(); for (let i = 0; i < 36; i++) if (b[i]) { const m = ball(0.4, COL[b[i]], 1); m.position.set(((i % N) - 2.5) * S, 0.36, (Math.floor(i / N) - 2.5) * S); marbles.add(m); } };
+  const rot = (q: Uint8Array, k: number, cw: boolean) => { const n = q.slice(), c0 = (k % 2) * 3, r0 = (k > 1 ? 1 : 0) * 3; for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) n[c0 + c + (r0 + r) * N] = cw ? q[c0 + r + (r0 + 2 - c) * N] : q[c0 + 2 - r + (r0 + c) * N]; return n; };
+  const settle = () => { const me = wins(b, lines, turn), other = wins(b, lines, 3 - turn); if (me || other) { over = true; done(ctx, me && other ? 0 : me ? turn : 3 - turn, 36 - count); return true; } if (count >= 36) { over = true; done(ctx, 0, 0); return true; } return false; };
+  const place = (i: number) => { if (over || phase !== 0 || b[i]) return; b[i] = turn; count++; ctx.sfx('tap'); draw(); if (wins(b, lines, turn)) { over = true; done(ctx, turn, 36 - count); return; } phase = 1; };
+  const twistQ = (k: number, cw: boolean) => { if (over || phase !== 1) return; b = rot(b, k, cw); spin = 1; spinQ = k; spinDir = cw ? 1 : -1; ctx.sfx('whoosh'); draw(); phase = 0; if (settle()) return; turn = 3 - turn; wait = 0.8; };
+  const think = (p: number, sloppy: number): [number, number, boolean] => { let best: [number, number, boolean] = [0, 0, true], bs = -1e9; for (let i = 0; i < 36; i++) { if (b[i]) continue; const n1 = b.slice(); n1[i] = p; if (wins(n1, lines, p)) return [i, 0, true]; for (let k = 0; k < 4; k++) for (const cw of [true, false]) { const n = rot(n1, k, cw); let s = strength(n, lines, p) + ctx.rand() * sloppy; if (wins(n, lines, p)) s += 9000; if (wins(n, lines, 3 - p)) s -= 9000; else { let danger = false; for (let j = 0; j < 36 && !danger; j++) if (!n[j]) { n[j] = 3 - p; if (wins(n, lines, 3 - p)) danger = true; n[j] = 0; } if (danger) s -= 4000; } if (s > bs) { bs = s; best = [i, k, cw]; } } } return best; };
+  let plan: [number, number, boolean] | null = null;
+  return {
+    update(dt) { fx.update(dt); ctx.stage.setView({ target: [0, 0, 0.2], dir: [0, 1, 0.45], width: N * S + 1.2, height: N * S + 6 }); ctx.stage.shadowArea(7); spin = Math.max(0, spin - dt * 3.5); quads.forEach((q, k) => (q.rotation.y = k === spinQ ? spin * spinDir * (Math.PI / 2) : 0)); marbles.visible = spin <= 0.02 || true;
+      ctx.info(over ? '' : turn === 1 ? (phase ? 'Now twist: tap the left or right half of a quarter' : 'Your turn: place a marble') : 'Computer is thinking'); if (over) return; if (turn === 2) { wait -= dt; if (wait <= 0) { if (phase === 0) { plan = think(2, 30); place(plan[0]); wait = 0.5; } else if (plan) twistQ(plan[1], plan[2]); } return; }
+      if (!useBot && ctx.input.justDown) { const p = ctx.input.ground(0.2); if (!p) return; const c = Math.floor(p.x / S + 3), r = Math.floor(p.z / S + 3); if (c < 0 || r < 0 || c >= N || r >= N) return; if (phase === 0) place(c + r * N); else twistQ((c > 2 ? 1 : 0) + (r > 2 ? 2 : 0), c % 3 === 2 || (c % 3 === 1 && p.x / S + 3 - c > 0.5)); } },
+    bot(dt) { useBot = true; if (over || turn !== 1) return; botT -= dt; if (botT > 0) return; botT = 0.4; if (phase === 0) { plan = think(1, ctx.attract ? 4 : 20); place(plan[0]); } else if (plan) twistQ(plan[1], plan[2]); },
+  };
+}
+
+function cube(ctx: Ctx): Game {
+  const { scene } = ctx, fx = new Fx(scene), S = 1.7, lines: number[][] = []; scene.add(slab(60, 60, 0x2a2d4a, -0.2)); const base = box(4 * S + 0.4, 0.3, 4 * S + 0.4, 0x8a5a44, 0.12); base.position.y = -0.15; scene.add(base);
+  for (let x = 0; x < 4; x++) for (let y = 0; y < 4; y++) for (let z = 0; z < 4; z++) for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) { if (dx < 0 || (dx === 0 && (dy < 0 || (dy === 0 && dz <= 0)))) continue; const ex = x + dx * 3, ey = y + dy * 3, ez = z + dz * 3; if (ex < 0 || ex > 3 || ey < 0 || ey > 3 || ez < 0 || ez > 3) continue; lines.push([0, 1, 2, 3].map((k) => x + dx * k + (z + dz * k) * 4 + (y + dy * k) * 16)); }
+  for (let i = 0; i < 16; i++) { const p = cyl(0.07, 0.07, 3.5, 0xdfe3f0, 8); p.position.set(((i % 4) - 1.5) * S, 1.75, (Math.floor(i / 4) - 1.5) * S); scene.add(p); }
+  const b = new Uint8Array(64); let turn = 1, over = false, useBot = false, wait = 0, botT = 0.6, count = 0; const height = (peg: number) => { let h = 0; while (h < 4 && b[peg + h * 16]) h++; return h; };
+  const think = (p: number, sloppy: number) => { let best = -1, bs = -1e9; for (let peg = 0; peg < 16; peg++) { const h = height(peg); if (h >= 4) continue; const i = peg + h * 16; b[i] = p; let s = strength(b, lines, p) + ctx.rand() * sloppy; if (wins(b, lines, p)) s += 9000; else { for (let q = 0; q < 16; q++) { const h2 = height(q); if (h2 >= 4) continue; b[q + h2 * 16] = 3 - p; if (wins(b, lines, 3 - p)) s -= 3000; b[q + h2 * 16] = 0; } } b[i] = 0; if (s > bs) { bs = s; best = peg; } } return best; };
+  const put = (peg: number) => { const h = height(peg); if (over || peg < 0 || h >= 4) { ctx.sfx('thud', 0.6); return; } const i = peg + h * 16; b[i] = turn; count++; const m = ball(0.5, COL[turn], 1); m.position.set(((peg % 4) - 1.5) * S, 0.5 + h * 0.86, (Math.floor(peg / 4) - 1.5) * S); scene.add(m); ctx.sfx('thud', turn === 1 ? 1.1 : 0.9); if (wins(b, lines, turn)) { over = true; fx.burst(m.position.x, m.position.y, m.position.z, P.sun, 16); done(ctx, turn, 64 - count); return; } if (count >= 64) { over = true; done(ctx, 0, 0); return; } turn = 3 - turn; wait = 0.5; };
+  return {
+    update(dt) { fx.update(dt); ctx.stage.setView({ target: [0, 1.4, 0], dir: [0.45, 0.85, 1], width: 10.5, height: 12.5 }); ctx.stage.shadowArea(8, 0, 1, 0); ctx.info(over ? '' : turn === 1 ? 'Your turn: tap a peg' : 'Computer is thinking'); if (over) return; if (turn === 2) { wait -= dt; if (wait <= 0) put(think(2, 40)); return; }
+      if (!useBot && ctx.input.justDown) { let best = -1, bd = 1.1; for (let peg = 0; peg < 16; peg++) { const y = 0.3 + height(peg) * 0.86, p = ctx.input.ground(Math.min(3.4, y)); if (!p) continue; const d = Math.hypot(p.x - ((peg % 4) - 1.5) * S, p.z - (Math.floor(peg / 4) - 1.5) * S); if (d < bd) { bd = d; best = peg; } } if (best >= 0) put(best); } },
+    bot(dt) { useBot = true; if (over || turn !== 1) return; botT -= dt; if (botT > 0) return; botT = 0.35; put(think(1, ctx.attract ? 4 : 25)); },
+  };
+}

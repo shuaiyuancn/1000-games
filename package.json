@@ -1,0 +1,23 @@
+{
+  "name": "1000-games",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "catalogue": "node scripts/build-catalogue.mjs",
+    "posters": "node scripts/make-posters.mjs",
+    "test": "node scripts/autoplay.mjs"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "@fontsource-variable/fredoka": "^5.3.1",
+    "three": "^0.188.0"
+  }
+}

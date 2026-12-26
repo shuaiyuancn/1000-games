@@ -1,0 +1,42 @@
+import * as THREE from 'three';
+import type { Ctx, Game } from '../engine/game';
+import { box, cyl } from '../engine/stage';
+import { P } from '../engine/palette';
+import { Fx } from '../engine/kit';
+
+// Hill Climber, four more ways. Right side or Right key is gas, left is brake; in the air they tilt the car.
+//  cargo-climber  five crates on the back: a hard landing shakes one off
+//  moon-climber   low gravity, long floaty jumps and a small fuel tank
+//  mud-climber    mud grabs the wheels: stop in it and you sink
+//  stunt-climber  ramps all the way: land three full flips before the flag
+export default function create(ctx: Ctx): Game {
+  const { scene } = ctx, V = ctx.variant, cargo = V === 'cargo-climber', moon = V === 'moon-climber', mud = V === 'mud-climber', stunt = V === 'stunt-climber', fx = new Fx(scene), GOAL = moon ? 380 : 300, G = moon ? 4.6 : stunt ? 11 : 16, ACC = moon ? 6.5 : 9.5, SPIN = stunt ? 6.4 : 3.2, p1 = ctx.rand() * 6, p2 = ctx.rand() * 6;
+  const ramps = stunt ? [0, 1, 2, 3, 4, 5].map((k) => 34 + k * 43) : [], mudZ = mud ? [0, 1, 2, 3].map((k) => 38 + k * 66) : [], inMud = (x: number) => mudZ.some((m) => x > m && x < m + 24);
+  const h = (x: number): number => { const k = Math.max(0, Math.min(1, (x - 4) / 12)), amp = (stunt ? 0.5 : moon ? 2.2 : cargo ? 1.5 : 1.3) * (1 + Math.max(0, x) / 400); let y = k * (amp * Math.sin(x * 0.17 + p1) + amp * 0.35 * Math.sin(x * (cargo ? 0.62 : 0.45) + p2) + x * 0.03); for (const r of ramps) if (x > r && x < r + 6) y += ((x - r) / 6) * 3.6; if (mud && inMud(x)) y -= 0.25; return y; };
+  { const pos: number[] = [], idx: number[] = [], top: number[] = [], S = 0.4, n = Math.ceil((GOAL + 45) / S); for (let i = 0; i <= n; i++) { const x = -15 + i * S, y = h(x); pos.push(x, y, 0, x, y - 30, 0); top.push(x, y + 0.02, 0.02, x, y - 0.4, 0.02); } for (let i = 0; i < n; i++) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 2, i * 2 + 1, i * 2 + 3);
+    for (const [arr, color] of [[pos, moon ? 0x8a8fa3 : 0x8a6a4a], [top, moon ? 0xb9bdd0 : 0x7cc672]] as [number[], number][]) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3)); g.setIndex(idx); g.computeVertexNormals(); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })); scene.add(m); }
+    for (const z of mudZ) for (let x = z; x < z + 24; x += 0.8) { const b = box(0.84, 0.3, 0.4, 0x5a3d28, 0); b.position.set(x + 0.4, h(x + 0.4) - 0.1, 0.05); b.rotation.z = Math.atan((h(x + 0.8) - h(x)) / 0.8); b.castShadow = false; scene.add(b); } }
+  const flag = new THREE.Group(), pole = box(0.12, 4, 0.12, 0xdddddd, 0), fl = box(1.2, 0.7, 0.06, P.coral, 0.02); pole.position.y = 2; fl.position.set(0.66, 3.6, 0); flag.add(pole, fl); flag.position.set(GOAL, h(GOAL), 0); scene.add(flag);
+  const car = new THREE.Group(), body = box(2.3, 0.55, 1.1, cargo ? P.sky : moon ? P.cream : mud ? P.mint : P.coral, 0.15), cab = box(0.9, 0.6, 1, 0xdfe8f5, 0.12); body.position.y = 0.72; cab.position.set(cargo ? 0.6 : 0.1, 1.25, 0); car.add(body, cab); for (const wx of [-0.8, 0.8]) { const w = cyl(0.4, 0.4, 0.35, 0x2b2540, 12); w.rotation.x = Math.PI / 2; w.position.set(wx, 0.4, 0.5); car.add(w); } scene.add(car);
+  const crates = cargo ? [0, 1, 2, 3, 4].map((k) => { const c = box(0.45, 0.45, 0.45, 0xc89a5a, 0.05); c.position.set(-0.9 + (k % 3) * 0.48, 1.22 + Math.floor(k / 3) * 0.46, 0); car.add(c); return c; }) : []; const cans = moon ? [0, 1, 2, 3, 4].map((k) => { const x = 60 + k * 68, m = box(0.5, 0.7, 0.3, P.coral, 0.08); m.position.set(x, h(x) + 1.2, 0); scene.add(m); return { x, m, on: true }; }) : [];
+  let x = 0, y = h(0), vx = 0, vy = 0, ang = 0, ground = true, airRot = 0, fuel = 1, left = crates.length, sink = 0, flips = 0, time = 0, over = false, useBot = false, bg = 0, bb = 0, best = 0;
+  const end = (won: boolean, note: string) => { over = true; ctx.sfx(won ? 'win' : 'lose'); ctx.end({ won: won ? true : ctx.score > 0 ? undefined : false, note }); };
+  const slope = (q: number) => Math.atan((h(q + 0.15) - h(q - 0.15)) / 0.3), wrap = (a: number) => { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; };
+  const airT = () => { for (let t = 0.05; t < 4; t += 0.05) if (y + vy * t - 0.5 * G * t * t <= h(x + vx * t)) return t; return 4; };
+  return {
+    update(dt) { fx.update(dt); ctx.stage.setView({ target: [x + 3.5, y + 1.6, 0], dir: [0, 0.1, 1], width: 17, height: 13 }); ctx.stage.shadowArea(12, x, y, 0); car.position.set(x, y - sink * 0.45, 0); car.rotation.z = ang; cans.forEach((c) => (c.m.rotation.y += dt * 2));
+      ctx.info(cargo ? `${Math.floor(best)}/${GOAL} m  ·  Crates ${left}/5` : moon ? `${Math.floor(best)}/${GOAL} m  ·  Fuel ${Math.round(fuel * 100)}` : mud ? `${Math.floor(best)}/${GOAL} m${sink > 0.05 ? `  ·  Sinking ${Math.round(sink * 100)}%` : ''}` : `${Math.floor(best)}/${GOAL} m  ·  Flips ${flips}/3`); if (over) return; time += dt;
+      let gas = bg, brake = bb; if (!useBot) { const i = ctx.input, a = i.axisX(); gas = a > 0 || (i.down && i.x > 0) ? 1 : 0; brake = a < 0 || (i.down && i.x <= 0) ? 1 : 0; } if (moon && fuel <= 0) gas = 0;
+      const steps = 2, hdt = dt / steps; for (let s = 0; s < steps && !over; s++) {
+        if (ground) { const th = slope(x), m = mud && inMud(x); let v = vx * Math.cos(th) + vy * Math.sin(th); const a = gas * ACC * (1 - sink * 0.5) - brake * 12 * Math.sign(v || 1) * (Math.abs(v) > 0.3 ? 1 : 0) - G * Math.sin(th) - (m ? 1.35 : 0.5) * v; v += a * hdt; if (brake && Math.abs(v) < 0.3 && Math.abs(th) < 0.25) v = 0; vx = v * Math.cos(th); vy = v * Math.sin(th); const nx = Math.max(-10, x + vx * hdt), yb = y + vy * hdt - 0.5 * G * hdt * hdt, gy = h(nx); x = nx; if (yb > gy + 0.004) { ground = false; airRot = 0; y = yb; vy -= G * hdt; } else y = gy; ang += wrap(th - ang) * Math.min(1, hdt * 12);
+          if (moon) fuel = Math.max(0, fuel - gas * hdt / 24); if (mud) { if (m && Math.abs(v) < 1.1) sink += hdt * 0.33; else sink = Math.max(0, sink - hdt * 0.5); if (sink >= 1) { end(false, `Stuck in the mud at ${Math.floor(best)} m.`); return; } } }
+        else { vy -= G * hdt; x += vx * hdt; y += vy * hdt; const r = (gas - brake) * SPIN * hdt; ang += r; airRot += r; const gy = h(x); if (y <= gy) { const th = slope(x), impact = Math.abs(-vx * Math.sin(th) + vy * Math.cos(th)), off = Math.abs(wrap(ang - th)); y = gy; ground = true; const v = vx * Math.cos(th) + vy * Math.sin(th); vx = v * Math.cos(th); vy = v * Math.sin(th);
+            if (off > 1.45) { ctx.stage.shake(0.5, 0.4); fx.burst(x, y + 0.6, 0, P.coral, 16); end(false, `Landed on the roof at ${Math.floor(best)} m.`); return; } const f = Math.floor((Math.abs(airRot) + 0.9) / (Math.PI * 2)); if (stunt && f > 0) { flips += f; ctx.addScore(150 * f); ctx.sfx('coin'); ctx.toast(f > 1 ? `${f} flips!` : 'Flip!'); fx.burst(x, y + 1, 0, P.sun, 14); } else if (impact > 3) ctx.sfx('thud', 0.8);
+            if (cargo && impact > 5.2 && left > 0) { left--; crates[left].visible = false; ctx.sfx('hit'); ctx.stage.shake(0.25, 0.25); fx.burst(x - 0.6, y + 1.3, 0, 0xc89a5a, 10); if (left <= 0) { end(false, `The last crate fell off at ${Math.floor(best)} m.`); return; } } } } }
+      for (const c of cans) if (c.on && Math.abs(c.x - x) < 1.3 && Math.abs(c.m.position.y - y) < 2.6) { c.on = false; scene.remove(c.m); fuel = 1; ctx.sfx('coin'); }
+      if (x > best) { best = x; ctx.setScore(Math.floor(best) + flips * 150 + (cargo ? 0 : 0)); } if (moon && fuel <= 0 && ground && Math.hypot(vx, vy) < 0.4) { end(false, `Out of fuel at ${Math.floor(best)} m.`); return; } if (time > 120) { end(false, 'Out of time.'); return; }
+      if (x >= GOAL) { if (cargo) ctx.addScore(left * 100); const ok = !stunt || flips >= 3; end(ok, cargo ? `Delivered ${left} of 5 crates.` : stunt ? (ok ? `${flips} flips landed.` : `Only ${flips} of 3 flips.`) : `Flag reached in ${time.toFixed(1)} seconds.`); } },
+    bot() { useBot = true; bg = 1; bb = 0; if (over) return; const v = Math.hypot(vx, vy); if (ground) { if (cargo && v > 7.2) bg = 0; if (cargo && v > 8.6) bb = 1; if (stunt && v > 15) bg = 0; if (moon && v > 9) bg = 0; return; }
+      const T = airT(), des = slope(x + vx * T), d = wrap(des - ang); bg = 0; if (stunt && !ctx.attract && ctx.rand() < 0.002) return; if (stunt) { const rem = ((des - ang - 0.3) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) + 0.3; if (T * SPIN * 0.9 >= rem && T > 0.2) { bg = 1; return; } } if (d > 0.12) bg = 1; else if (d < -0.12) bb = 1; },
+  };
+}
