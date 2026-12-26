@@ -2,7 +2,7 @@
 
 A free browser arcade of low-poly games with one look and one way to play. No accounts, no ads: scores, likes and saves stay in the browser.
 
-The catalogue in `plan/catalogue.csv` lists 525 games: 105 core games, each in five versions that change the rules, goals or levels. A game appears on the site only once it is built and passes the automatic player.
+The catalogue in `plan/catalogue.csv` lists 525 games: 105 core games, each in five versions that change the rules, goals or levels. All 525 are built and playable. A game appears on the site only once it passes the automatic player.
 
 ## Run it
 
@@ -17,7 +17,7 @@ npm run posters    # re-take the poster image of every game
 ## How it is organised
 
 - `src/engine/` is the shared frame: stage and lighting, input for touch, mouse and keyboard, sound, the score bar, pause and results.
-- `src/games/` has one module per core game. `registry.ts` says which versions are ready.
+- `src/games/` has one module per core game, and a `-more` module where later versions were added separately. `registry.ts` says which versions are ready.
 - `src/app/` is the site: the For You feed, Discover, Played, the game panel and settings.
 - `scripts/` holds the catalogue builder, the model downloader, the level generators and the automatic player.
 
