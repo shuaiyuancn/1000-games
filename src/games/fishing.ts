@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { Ctx, Game } from '../engine/game';
 import { ball, box, cone, cyl, slab } from '../engine/stage';
 import { P } from '../engine/palette';
-import { Fx, banner, person, shuffle } from '../engine/kit';
+import { Fx, banner, setBanner, person, shuffle } from '../engine/kit';
 
 // Fishing.
 //  lake-cast    hold to reel: keep the line tension in the green band
@@ -76,12 +76,12 @@ function spear(ctx: Ctx): Game {
 function album(ctx: Ctx): Game {
   const { scene } = ctx, fx = new Fx(scene), HOURS = ['Dawn', 'Noon', 'Dusk', 'Night'], BAITS = ['Worm', 'Bread', 'Shiny'], CW = 1.9, CH = 1.45, X = (b: number) => (b - 1) * CW + 0.8, Z = (h: number) => (h - 1.5) * CH; scene.add(slab(60, 60, 0x2f6f8f, -0.05));
   const has = shuffle(Array.from({ length: 12 }, (_, i) => i < 8), ctx.rand), state: ('?' | 'none' | 'found')[] = Array(12).fill('?'), cols = [P.sun, P.coral, P.mint, P.grape, P.rose, P.sky, P.leaf, P.sand], tiles = Array.from({ length: 12 }, (_, i) => { const t = box(CW - 0.2, 0.2, CH - 0.2, 0x4a7f9c, 0.08); t.material = (t.material as THREE.Material).clone(); t.position.set(X(i % 3), 0.1, Z(Math.floor(i / 3))); scene.add(t); return t; });
-  BAITS.forEach((b, i) => tag(b, 0.7, X(i), 0.5, Z(-1) + 0.2, scene)); const rows = HOURS.map((h, i) => tag(h, 0.42, -3.3, 0.5, Z(i), scene)); const frame = box(CW * 3 + 0.1, 0.08, CH, P.sun, 0.05); frame.material = (frame.material as THREE.MeshStandardMaterial).clone(); (frame.material as THREE.MeshStandardMaterial).transparent = true; (frame.material as THREE.MeshStandardMaterial).opacity = 0.35; frame.castShadow = false; scene.add(frame);
+  BAITS.forEach((b, i) => tag(b, 0.7, X(i), 0.5, Z(-1) + 0.2, scene)); const rows = HOURS.map((h, i) => tag(h, 0.62, -3.2, 0.5, Z(i), scene)); const frame = box(CW * 3 + 0.1, 0.08, CH, P.sun, 0.05); frame.material = (frame.material as THREE.MeshStandardMaterial).clone(); (frame.material as THREE.MeshStandardMaterial).transparent = true; (frame.material as THREE.MeshStandardMaterial).opacity = 0.35; frame.castShadow = false; scene.add(frame);
   let hour = 0, casts = 22, found = 0, over = false, useBot = false, botT = 0.6; const btn = ctx.buttons([...BAITS.map((b, i) => ({ id: String(i), label: b })), { id: 'w', label: 'Wait' }], (id) => { if (!useBot) act(id); });
   const act = (id: string) => { if (over) return; if (id === 'w') { hour = (hour + 1) % 4; ctx.sfx('tap'); return; } const b = +id, i = b + hour * 3; casts--; if (has[i] && state[i] !== 'found') { if (ctx.rand() < 0.65) { state[i] = 'found'; found++; ctx.addScore(100); ctx.sfx('coin'); const f = fishM(cols[found - 1], 1.1); f.rotation.x = -Math.PI / 2; f.position.set(X(b), 0.4, Z(hour)); scene.add(f); (tiles[i].material as THREE.MeshStandardMaterial).color.setHex(0xe9f3f8); fx.burst(X(b), 0.5, Z(hour), cols[found - 1], 10); ctx.toast('A new fish for the album'); } else { ctx.sfx('whoosh'); ctx.toast('Something got away: try again'); (tiles[i].material as THREE.MeshStandardMaterial).color.setHex(0x6fb0c8); } } else if (!has[i]) { state[i] = 'none'; (tiles[i].material as THREE.MeshStandardMaterial).color.setHex(0x1f3f52); ctx.sfx('blip', 0.6); ctx.toast('Nothing bites'); } else ctx.sfx('blip', 0.6);
     hour = (hour + 1) % 4; if (found >= 8) { over = true; ctx.addScore(casts * 20); ctx.sfx('win'); ctx.end({ won: true, note: `Album full with ${casts} casts to spare.` }); } else if (casts <= 0) { over = true; ctx.sfx(found >= 6 ? 'win' : 'lose'); ctx.end({ won: found >= 6, note: `${found} of 8 fish found.` }); } };
   return {
-    update(dt) { fx.update(dt); ctx.stage.setView({ target: [0, 0, 0], dir: [0, 1, 0.75], width: 9.2, height: 9 }); ctx.stage.shadowArea(10, 0, 0, 0); frame.position.set(X(1), 0.26, Z(hour)); rows.forEach((r, i) => r.scale.setScalar(i === hour ? 1.25 : 1)); for (let b = 0; b < 3; b++) btn.set(String(b), { disabled: over || state[b + hour * 3] !== '?' }); ctx.info(`${HOURS[hour]}  ·  Album ${found}/8  ·  Casts ${casts}`); },
+    update(dt) { fx.update(dt); ctx.stage.setView({ target: [0, 0, 0], dir: [0, 1, 0.75], width: 9.2, height: 9 }); ctx.stage.shadowArea(10, 0, 0, 0); frame.position.set(X(1), 0.26, Z(hour)); rows.forEach((r, i) => setBanner(r, HOURS[i], i === hour ? '#ffe08a' : '#ffffff')); for (let b = 0; b < 3; b++) btn.set(String(b), { disabled: over || state[b + hour * 3] !== '?' }); ctx.info(`${HOURS[hour]}  ·  Album ${found}/8  ·  Casts ${casts}`); },
     bot(dt) { useBot = true; if (over) return; botT -= dt; if (botT > 0) return; botT = 0.35; const opts = [0, 1, 2].filter((b) => state[b + hour * 3] === '?'); if (!opts.length || (!ctx.attract && ctx.rand() < 0.1)) act('w'); else act(String(opts[Math.floor(ctx.rand() * opts.length)])); },
   };
 }
